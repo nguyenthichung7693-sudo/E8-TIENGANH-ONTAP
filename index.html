@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📚 KHO ĐỀ TIẾNG ANH 8 – MS. CHUNG ENGLISH</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #0891b2 100%);
+      background-attachment: fixed;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .header {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 22px;
+      padding: 22px 24px;
+      text-align: center;
+      border: 3px solid #7dd3fc;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #d97706;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 900; color: #0369a1; margin-bottom: 6px; }
+    .sub { color: #475569; font-weight: 600; font-size: 0.95rem; }
+    .search-box { margin-bottom: 14px; }
+    .search-input {
+      width: 100%; padding: 12px 16px; border-radius: 14px;
+      border: 3px solid #7dd3fc; font-size: 1rem; font-weight: 600;
+      outline: none; background: rgba(255,255,255,0.97);
+    }
+    .search-input:focus { border-color: #ea580c; }
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .info { flex: 1 1 320px; }
+    .title { font-weight: 800; font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; }
+    .url { font-size: 0.82rem; color: #64748b; word-break: break-all; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: none; border-radius: 12px; padding: 9px 15px;
+      font-weight: 800; cursor: pointer; text-decoration: none;
+      font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit;
+    }
+    .btn-open { background: linear-gradient(180deg, #0ea5e9, #0369a1); color: #fff; box-shadow: 0 3px 0 #0c4a6e; }
+    .btn-copy { background: linear-gradient(180deg, #fbbf24, #d97706); color: #451a03; box-shadow: 0 3px 0 #92400e; }
+    .btn-copy.copied { background: #0f172a; color: #fff; box-shadow: 0 3px 0 #000; }
+    .status {
+      text-align: center; color: #fff; font-weight: 700; padding: 24px;
+      background: rgba(0,0,0,0.22); border-radius: 16px;
+    }
+    .footer {
+      text-align: center; color: #e0f2fe; font-weight: 700;
+      font-size: 0.88rem; margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">👩‍🏫 Ms. Chung English • Zalo: 0967087749</div>
+      <h1>📚 KHO TỔNG HỢP ĐỀ TIẾNG ANH 8</h1>
+      <div class="sub">Tự động cập nhật mọi file bài tập <strong>.html</strong> trong kho chứa <strong>E8</strong></div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔎 Tìm nhanh tên bài lớp 8..." oninput="renderFiles()" />
+    </div>
+
+    <div id="list"><div class="status">⏳ Đang tải danh sách bài từ GitHub...</div></div>
+
+    <div class="footer">Biên soạn bởi Cô Nguyễn Thị Chung • Chúc các em học tốt!</div>
+  </div>
+
+  <script>
+    const OWNER = "nguyenthichung7693-sudo";
+    const REPO = "E8";
+    const BASE_URL = `https://${OWNER}.github.io/${REPO}/`;
+    let allHtmlFiles = [];
+
+    function copyLink(url, btn) {
+      navigator.clipboard.writeText(url).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "✅ Đã copy!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = old;
+          btn.classList.remove("copied");
+        }, 1600);
+      }).catch(() => prompt("Copy đường link dưới đây:", url));
+    }
+
+    function renderFiles() {
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = document.getElementById("list");
+      const filtered = allHtmlFiles.filter(f => f.name.toLowerCase().includes(kw));
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="status">Không tìm thấy file bài tập nào phù hợp.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(f => {
+        const fullUrl = BASE_URL + f.name;
+        const displayName = f.name.replace(/\.html$/i, "").replace(/[-_]+/g, " ");
+        return `
+          <div class="card">
+            <div class="info">
+              <div class="title">📝 ${displayName}</div>
+              <div class="url">${fullUrl}</div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-open" href="${f.name}" target="_blank">🚀 Mở đề</a>
+              <button type="button" class="btn btn-copy" onclick="copyLink('${fullUrl}', this)">📋 Copy link</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/`)
+      .then(res => {
+        if (!res.ok) throw new Error("Network error");
+        return res.json();
+      })
+      .then(files => {
+        allHtmlFiles = files.filter(f =>
+          f.type === "file" &&
+          f.name.endsWith(".html") &&
+          f.name.toLowerCase() !== "index.html"
+        );
+        renderFiles();
+      })
+      .catch(() => {
+        document.getElementById("list").innerHTML =
+          `<div class="status">Không tải được danh sách file. Cô kiểm tra kho chứa <b>${REPO}</b> đang để chế độ Public nhé.</div>`;
+      });
+  </script>
+</body>
+</html>
