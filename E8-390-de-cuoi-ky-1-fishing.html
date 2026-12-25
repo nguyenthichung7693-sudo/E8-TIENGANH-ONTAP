@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎣 CÂU CÁ TRI THỨC – ĐỀ KIỂM TRA (40 PHÚT) | MS. CHUNG</title>
+  <style>
+    :root {
+      --ocean-top: #0284c7;
+      --ocean-mid: #0369a1;
+      --ocean-deep: #0c4a6e;
+      --sand: #fef3c7;
+      --coral: #f97316;
+      --gold: #facc15;
+      --green: #16a34a;
+      --red: #dc2626;
+      --card: rgba(255, 255, 255, 0.97);
+      --text: #0f172a;
+      --muted: #64748b;
+      --shadow: 0 12px 28px rgba(2, 132, 199, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 35%, #0369a1 70%, #082f49 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+      overflow-x: hidden;
+    }
+
+    #bubbleCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+    .app-container { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 14px; }
+
+    .top-header {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      border: 3px solid #7dd3fc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem; box-shadow: 0 3px 0 #075985;
+    }
+    .brand-title { font-size: clamp(1.05rem, 2.2vw, 1.42rem); font-weight: 900; color: #0369a1; line-height: 1.2; }
+    .brand-sub { font-size: 0.85rem; font-weight: 700; color: #475569; }
+    .teacher-badge {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #d97706; color: #78350f;
+      padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 800;
+    }
+
+    .btn-3d {
+      border: none; border-radius: 14px; padding: 11px 20px;
+      font-size: 0.96rem; font-weight: 800; cursor: pointer; color: #fff;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit;
+    }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); }
+    .btn-3d:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ocean { background: linear-gradient(180deg, #0ea5e9, #0369a1); box-shadow: 0 4px 0 #0c4a6e; }
+    .btn-coral { background: linear-gradient(180deg, #fb923c, #ea580c); box-shadow: 0 4px 0 #9a3412; }
+    .btn-green { background: linear-gradient(180deg, #22c55e, #15803d); box-shadow: 0 4px 0 #14532d; }
+    .btn-neutral { background: linear-gradient(180deg, #f8fafc, #cbd5e1); color: #0f172a; box-shadow: 0 4px 0 #64748b; }
+    .btn-sm { padding: 7px 12px; font-size: 0.85rem; border-radius: 11px; }
+
+    .screen { display: none; animation: popIn 0.25s ease; }
+    .screen.active { display: block; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card); border-radius: 22px; padding: 22px;
+      box-shadow: var(--shadow); border: 3px solid #e0f2fe;
+    }
+
+    /* HOME */
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; align-items: center; margin-bottom: 16px; }
+    @media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } }
+    .hero-title { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 900; color: #0369a1; line-height: 1.2; margin-bottom: 10px; }
+    .hero-desc { font-size: 1rem; color: #334155; font-weight: 600; line-height: 1.5; margin-bottom: 14px; }
+
+    .input-row { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .input-row { grid-template-columns: 1fr; } }
+    .field-group label { display: block; font-size: 0.85rem; font-weight: 800; color: #0369a1; margin-bottom: 4px; text-align: left; }
+    .field-input {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 2.5px solid #bae6fd;
+      font-size: 1rem; font-weight: 700; outline: none;
+    }
+    .field-input:focus { border-color: #0284c7; background: #f0f9ff; }
+
+    .rule-note {
+      background: #fef2f2; border: 2px dashed #dc2626; color: #991b1b;
+      padding: 10px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700;
+      margin-bottom: 14px; text-align: left; line-height: 1.45;
+    }
+    .inline-error {
+      display: none; background: #fee2e2; color: #991b1b; border: 2px solid #dc2626;
+      padding: 8px 12px; border-radius: 11px; font-weight: 800; font-size: 0.88rem; margin-bottom: 10px; text-align: left;
+    }
+    .inline-error.show { display: block; }
+
+    .boat-box {
+      background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
+      border-radius: 20px; padding: 18px; border: 3px solid #fff; text-align: center;
+      box-shadow: inset 0 -10px 20px rgba(3, 105, 161, 0.25);
+    }
+    .boat-emoji { font-size: 4.5rem; display: inline-block; animation: bob 2.2s infinite ease-in-out; }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+    .boat-caption {
+      background: rgba(255,255,255,0.92); color: #0c4a6e; border-radius: 12px;
+      padding: 8px 10px; font-size: 0.88rem; font-weight: 800; margin-top: 8px;
+    }
+
+    .journey-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 780px) { .journey-map { grid-template-columns: 1fr; } }
+    .stage-card { border-radius: 16px; padding: 14px; color: #fff; border: 2px solid rgba(255,255,255,0.3); }
+    .stage-1 { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .stage-2 { background: linear-gradient(135deg, #0891b2, #0e7490); }
+    .stage-3 { background: linear-gradient(135deg, #ea580c, #c2410c); }
+    .stage-badge { display: inline-block; background: rgba(255,255,255,0.22); padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.76rem; margin-bottom: 5px; }
+    .stage-title { font-size: 1.05rem; font-weight: 900; margin-bottom: 3px; }
+    .stage-info { font-size: 0.85rem; font-weight: 600; line-height: 1.35; }
+
+    /* FISHING PROGRESS BAR (POND) */
+    .pond-wrap {
+      background: linear-gradient(180deg, #0369a1 0%, #0c4a6e 100%);
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 3px solid #7dd3fc;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .pond-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      font-size: 0.86rem; font-weight: 900; margin-bottom: 8px; gap: 6px;
+    }
+    .fish-basket {
+      background: rgba(255,255,255,0.16);
+      border: 1.5px solid #bae6fd;
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 0.88rem;
+    }
+    .pond-bar {
+      position: relative; height: 28px; background: rgba(8,47,73,0.65);
+      border-radius: 999px; border: 2px solid #7dd3fc; overflow: hidden;
+    }
+    .pond-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #facc15, #fb923c);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .swimming-fish {
+      position: absolute; top: 50%; left: 2%; transform: translateY(-50%) scaleX(-1);
+      font-size: 1.35rem; transition: left 0.35s ease;
+    }
+
+    /* HUD */
+    .hud-bar {
+      background: var(--card); border-radius: 16px; padding: 10px 14px;
+      box-shadow: var(--shadow); border: 2px solid #bae6fd;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+    }
+    .hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+      border-radius: 999px; font-weight: 900; font-size: 0.86rem; border: 2px solid #cbd5e1; background: #f8fafc;
+    }
+    .stat-timer { background: #fef3c7; border-color: #d97706; color: #78350f; min-width: 100px; justify-content: center; }
+    .stat-timer.danger { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .stat-done { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+    .stat-cheat { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .stat-cheat.warn { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .stat-cheat.danger { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    .section-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 650px) { .section-tabs { grid-template-columns: 1fr; } }
+    .sec-tab {
+      border: 2.5px solid #bae6fd; background: rgba(255,255,255,0.92); color: #0c4a6e;
+      border-radius: 12px; padding: 9px 10px; font-weight: 800; font-size: 0.86rem; cursor: pointer; font-family: inherit;
+    }
+    .sec-tab.active { background: linear-gradient(90deg, #0284c7, #0891b2); color: #fff; border-color: #fde047; }
+
+    .passage-box {
+      background: #f0f9ff; border: 2px solid #7dd3fc; border-left: 6px solid #0284c7;
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+      font-size: 0.96rem; line-height: 1.65; color: #0f172a;
+    }
+    .passage-title { font-weight: 900; color: #0369a1; margin-bottom: 6px; font-size: 0.98rem; }
+
+    .q-block {
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px;
+      padding: 15px 16px; margin-bottom: 14px;
+    }
+    .q-label { font-weight: 800; font-size: 1rem; color: #0f172a; margin-bottom: 10px; line-height: 1.48; }
+    .q-label u { text-decoration-thickness: 2.5px; text-decoration-color: #dc2626; font-weight: 900; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 650px) { .options-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px;
+      font-size: 0.95rem; font-weight: 700; color: #1e293b; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; text-align: left; font-family: inherit;
+    }
+    .opt-btn:hover { border-color: #0284c7; background: #f0f9ff; }
+    .opt-btn.selected { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; box-shadow: 0 2px 0 #0284c7; }
+    .opt-letter {
+      width: 28px; height: 28px; border-radius: 8px; background: #0369a1;
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.86rem; flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-letter { background: #ea580c; }
+
+    .writing-input {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 2.5px solid #bae6fd;
+      font-size: 0.98rem; font-weight: 700; color: #0f172a; outline: none; margin-top: 4px;
+    }
+    .writing-input:focus { border-color: #ea580c; background: #fff7ed; }
+    .writing-hint { font-size: 0.86rem; font-weight: 800; color: #0369a1; margin-top: 4px; }
+
+    /* RESULT CARD */
+    .score-card {
+      background: #fff; border-radius: 20px; border: 3px solid #0284c7; padding: 22px 20px;
+      max-width: 660px; margin: 0 auto 20px; box-shadow: var(--shadow); text-align: center;
+    }
+    .score-card-head { font-size: 0.84rem; font-weight: 800; color: #0369a1; text-transform: uppercase; margin-bottom: 4px; }
+    .score-card-title { font-size: 1.35rem; font-weight: 900; color: #0f172a; margin-bottom: 3px; }
+    .score-card-time { font-size: 0.84rem; color: #64748b; font-weight: 600; margin-bottom: 14px; }
+    .big-score { font-size: 3.1rem; font-weight: 900; color: #ea580c; line-height: 1; margin-bottom: 6px; }
+    .big-score span { font-size: 1.25rem; color: #64748b; }
+    .rank-badge {
+      display: inline-block; background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b;
+      padding: 4px 13px; border-radius: 999px; font-weight: 800; font-size: 0.88rem; margin-bottom: 14px;
+    }
+    .score-info-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5px solid #e2e8f0;
+      border-bottom: 1.5px solid #e2e8f0; text-align: left; margin-bottom: 14px;
+    }
+    .score-info-item { padding: 9px 10px; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; }
+    .score-info-item strong { color: #475569; display: block; font-size: 0.75rem; text-transform: uppercase; }
+    .score-info-item span { font-weight: 800; color: #0f172a; }
+    .zalo-strip {
+      background: #fffbeb; border: 2px dashed #d97706; color: #92400e;
+      padding: 10px 12px; border-radius: 11px; font-weight: 800; font-size: 0.9rem; line-height: 1.45;
+    }
+
+    .review-item { background: #f8fafc; border: 2px solid #e2e8f0; border-left: 5px solid #16a34a; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .review-item.wrong { border-left-color: #dc2626; background: #fef2f2; }
+    .review-item.writing { border-left-color: #0284c7; background: #f0f9ff; }
+    .review-q { font-weight: 800; color: #0f172a; margin-bottom: 4px; font-size: 0.95rem; }
+    .review-ans { font-size: 0.89rem; font-weight: 700; margin-bottom: 4px; }
+    .review-exp { font-size: 0.86rem; color: #334155; background: rgba(255,255,255,0.85); padding: 6px 10px; border-radius: 8px; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(8,47,73,0.72); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: #fff; border-radius: 20px; max-width: 420px; width: 100%; padding: 22px; text-align: center; box-shadow: var(--shadow); border: 4px solid #7dd3fc; }
+    .modal-title { font-size: 1.25rem; font-weight: 900; color: #0369a1; margin-bottom: 8px; }
+    .modal-desc { font-size: 0.95rem; color: #334155; line-height: 1.5; margin-bottom: 16px; font-weight: 600; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .footer-credit { text-align: center; color: #e0f2fe; font-weight: 800; margin-top: 18px; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <canvas id="bubbleCanvas"></canvas>
+
+  <div class="app-container">
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">🎣</div>
+        <div>
+          <div class="brand-title">CÂU CÁ TRI THỨC – ĐỀ KIỂM TRA</div>
+          <div class="brand-sub">Language • Reading • Writing (Q11 – Q40) • 40 phút</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <div class="teacher-badge">👩‍🏫 Cô Nguyễn Thị Chung • Zalo: 0967087749</div>
+        <button type="button" id="soundBtn" class="btn-3d btn-neutral btn-sm" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="homeScreen" class="screen active">
+      <div class="card">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">🐟 Ra Khơi Săn Điểm 10!</h1>
+            <p class="hero-desc">
+              Hoàn thành <strong>30 câu hỏi</strong> (<strong>20 câu trắc nghiệm</strong> &amp; <strong>10 câu viết lại câu</strong>) trong <strong>40 phút</strong>. Mỗi câu trả lời sẽ giúp em câu thêm <strong>1 chú cá</strong> vào giỏ!
+            </p>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="studentName">👤 Họ và tên học sinh *</label>
+                <input type="text" id="studentName" class="field-input" placeholder="Ví dụ: Nguyễn Minh Anh" />
+              </div>
+              <div class="field-group">
+                <label for="studentClass">🏫 Lớp *</label>
+                <input type="text" id="studentClass" class="field-input" placeholder="Ví dụ: 8A1" />
+              </div>
+            </div>
+            <div id="homeError" class="inline-error">⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi thả cần!</div>
+            <div class="rule-note">
+              ⚠️ <strong>Quy định làm bài:</strong> Thời gian <strong>40 phút</strong> • Chống gian lận: Thoát màn hình/chuyển tab tối đa <strong>3 lần</strong> (lần thứ 3 hệ thống tự thu bài). Phần Tự luận (Q31–Q40) giáo viên sẽ kiểm tra &amp; cộng điểm chi tiết sau khi xem phiếu điểm.
+            </div>
+            <button type="button" class="btn-3d btn-coral" style="font-size:1.1rem; padding:13px 26px;" onclick="startExam()">
+              🎣 THẢ CẦN &amp; BẮT ĐẦU
+            </button>
+          </div>
+          <div class="boat-box">
+            <div class="boat-emoji">🚤</div>
+            <div class="boat-caption">Chúc các em câu thật nhiều cá điểm 10 nhé! 🐠🐡🐟</div>
+          </div>
+        </div>
+        <div class="journey-map">
+          <div class="stage-card stage-1">
+            <div class="stage-badge">II. LANGUAGE • 10 CÂU</div>
+            <div class="stage-title">🗣️ Phát âm &amp; Ngữ pháp</div>
+            <div class="stage-info">Câu 11 – 20 (2.0 điểm): Phát âm, từ vựng, thì, câu điều kiện, giao tiếp.</div>
+          </div>
+          <div class="stage-card stage-2">
+            <div class="stage-badge">III. READING • 10 CÂU</div>
+            <div class="stage-title">📖 Đọc điền &amp; Đọc hiểu</div>
+            <div class="stage-info">Câu 21 – 30 (2.0 điểm): Nhà Rông (Rong House) &amp; Văn hóa tặng quà Việt Nam.</div>
+          </div>
+          <div class="stage-card stage-3">
+            <div class="stage-badge">IV. WRITING • 10 CÂU</div>
+            <div class="stage-title">✍️ Tự luận viết lại câu</div>
+            <div class="stage-info">Câu 31 – 40 (2.0 điểm): Kết hợp câu &amp; Viết lại câu đồng nghĩa.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAM -->
+    <section id="gameScreen" class="screen">
+      <div class="pond-wrap">
+        <div class="pond-header">
+          <span>🌊 HỒ CÂU TRI THỨC</span>
+          <span class="fish-basket">🧺 Giỏ cá: <strong id="fishCount">0</strong> / 30 con (<span id="fishPct">0%</span>)</span>
+        </div>
+        <div class="pond-bar">
+          <div class="pond-fill" id="pondFill"></div>
+          <div class="swimming-fish" id="swimFish">🐟</div>
+        </div>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-stats">
+          <div class="stat-pill stat-timer" id="timerPill">⏱️ <span id="timerVal">40:00</span></div>
+          <div class="stat-pill stat-done">✅ Đã làm: <span id="doneCount">0</span>/30</div>
+          <div class="stat-pill stat-cheat" id="cheatPill">⚠️ Thoát: <span id="cheatCount">0</span>/3</div>
+        </div>
+        <button type="button" class="btn-3d btn-coral btn-sm" onclick="openSubmitModal()">🏁 Thu cần &amp; Nộp bài</button>
+      </div>
+
+      <div class="section-tabs">
+        <button type="button" class="sec-tab active" id="tab-lang" onclick="switchTab('lang')">II. LANGUAGE (Q11 – Q20)</button>
+        <button type="button" class="sec-tab" id="tab-read" onclick="switchTab('read')">III. READING (Q21 – Q30)</button>
+        <button type="button" class="sec-tab" id="tab-write" onclick="switchTab('write')">IV. TỰ LUẬN (Q31 – Q40)</button>
+      </div>
+
+      <!-- TAB 1: LANGUAGE -->
+      <div class="card sec-panel" id="panel-lang">
+        <h2 style="font-size:1.15rem; font-weight:900; color:#0369a1; margin-bottom:12px;">II. LANGUAGE (2 POINTS)</h2>
+        <div id="langContainer"></div>
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+          <button type="button" class="btn-3d btn-ocean" onclick="switchTab('read')">Sang phần Reading ➡️</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: READING -->
+      <div class="card sec-panel" id="panel-read" style="display:none;">
+        <h2 style="font-size:1.15rem; font-weight:900; color:#0369a1; margin-bottom:10px;">III. READING (2 POINTS)</h2>
+        <div class="passage-box">
+          <div class="passage-title">Task 1. Choose the correct answer A, B, C or D to complete the passage. (1 point)</div>
+          The Rong House can only be found in villages to the north of the Central Highlands, especially in Gia Lai and Kon Tum provinces. It is a large, imposing, beautifully decorated <strong>(21) ________</strong> built in the middle of the village. It is where community activities take place, meetings, wedding ceremonies, or praying ceremonies. It is also the place for reception of guests. The Rong House of each ethnic group has its own architectural style, design, and decor. Yet there are shared features. In the village, it is often the biggest house roofed with yellow-dried thatch leaves and having 8 big wood columns. The rafters are decorated with patterns of bright colours, depicting religious scenes, legendary stories about ancient heroes, stylized animals, and other familiar things of the village life. The most <strong>(22) ______</strong> of the decor of the Rong House is the <strong>(23) _______</strong> of the brilliant God of Sun. The Rong House is a <strong>(24) _______</strong> of the culture of Central Highlanders, an age-old and stable culture. The bigger the house is, the wealthier the village is. It is a <strong>(25) _______</strong> of the whole village.
+        </div>
+        <div id="readTask1Container"></div>
+
+        <div class="passage-box" style="margin-top:16px;">
+          <div class="passage-title">Task 2. Read the following passage and choose the correct answer to each question. (1 point)</div>
+          Gift-giving is important in Viet Nam because of the significance of interpersonal relationships in Vietnamese culture.<br><br>
+          First and foremost, do not encourage corruption. There is a clear cut between gift-giving and bribery. Nevertheless, it is common in Viet Nam for exchanging small gifts on certain occasions such as anniversaries, Tet holidays... to express respect, love, appreciation, or gratitude.<br><br>
+          Gift-giving customs depend on the context. If it is a private gift for one Vietnamese partner you should give the gift at a private occasion. If you have a gift for the whole office or company, you should give it after the business meeting with the whole office employee.<br><br>
+          Do not wrap a gift in black paper because this color is unlucky and associated with funerals in Viet Nam. Gifts that symbolize cutting such as scissors, knives, and other sharp objects should be avoided because they mean the cutting of the relationship.<br><br>
+          Vietnamese may or may not open these gifts when they are received; leave the option to them. You will also receive gifts and should defer to your host as to whether you should open them when receiving or not. Regardless of when it is opened or what it is, profuse thanks are always appropriate.
+        </div>
+        <div id="readTask2Container"></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:12px; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-3d btn-neutral" onclick="switchTab('lang')">⬅️ Về phần Language</button>
+          <button type="button" class="btn-3d btn-ocean" onclick="switchTab('write')">Sang phần Tự luận ➡️</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: WRITING -->
+      <div class="card sec-panel" id="panel-write" style="display:none;">
+        <h2 style="font-size:1.15rem; font-weight:900; color:#ea580c; margin-bottom:10px;">IV. PHẦN TỰ LUẬN (2 POINTS)</h2>
+        <div class="passage-box" style="border-left-color:#ea580c; background:#fff7ed; border-color:#fed7aa;">
+          <strong>Task 1 (Q31–Q35):</strong> Rewrite the sentence that combines each pair of sentences.<br>
+          <strong>Task 2 (Q36–Q40):</strong> Rewrite each sentence so that its meaning is similar to the original one.
+        </div>
+        <div id="writingContainer"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:12px; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-3d btn-neutral" onclick="switchTab('read')">⬅️ Về phần Reading</button>
+          <button type="button" class="btn-3d btn-coral" onclick="openSubmitModal()">🏁 Thu cần &amp; Nộp bài</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="resultScreen" class="screen">
+      <div class="score-card">
+        <div class="score-card-head">🎣 Phiếu Báo Điểm – Câu Cá Tri Thức (Q11 – Q40)</div>
+        <div class="score-card-title" id="resTitle">Hoàn thành chuyến câu</div>
+        <div class="score-card-time" id="resTimestamp">--/--/---- --:--</div>
+        <div class="big-score"><span id="resScoreMcq" style="font-size:3.1rem; color:#ea580c;">0</span><span> / 4.0 điểm (Trắc nghiệm)</span></div>
+        <div class="rank-badge" id="resRank">Hoàn thành</div>
+        <div class="score-info-grid">
+          <div class="score-info-item"><strong>Họ và tên</strong><span id="resName">--</span></div>
+          <div class="score-info-item"><strong>Lớp</strong><span id="resClass">--</span></div>
+          <div class="score-info-item"><strong>Trắc nghiệm đúng</strong><span id="resMcqCorrect">0 / 20 câu</span></div>
+          <div class="score-info-item"><strong>Tự luận đã làm</strong><span id="resWriteDone">0 / 10 câu (GV chấm)</span></div>
+          <div class="score-info-item"><strong>Thời gian làm bài</strong><span id="resDuration">00:00</span></div>
+          <div class="score-info-item"><strong>Số lần thoát màn hình</strong><span id="resViolations">0 / 3 lần</span></div>
+        </div>
+        <div class="zalo-strip">
+          📸 Vui lòng <strong>chụp ảnh màn hình phiếu này</strong> và gửi Zalo <strong>cô Nguyễn Thị Chung (SĐT: 0967087749)</strong> để ghi nhận điểm!
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:18px;">
+        <button type="button" class="btn-3d btn-ocean" onclick="restartExam()">🔄 Làm lại bài</button>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.2rem; font-weight:900; color:#0369a1; margin-bottom:12px;">📘 Đáp án &amp; Gợi ý Tự luận</h2>
+        <div id="reviewContainer"></div>
+      </div>
+    </section>
+
+    <div class="footer-credit">🎣 Câu Cá Tri Thức • GV phụ trách: Cô Nguyễn Thị Chung (Zalo: 0967087749)</div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="submitModal">
+    <div class="modal-box">
+      <div class="modal-title">🎣 Xác nhận thu cần &amp; nộp bài?</div>
+      <div class="modal-desc" id="submitModalDesc"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-3d btn-neutral" onclick="closeSubmitModal()">Làm tiếp</button>
+        <button type="button" class="btn-3d btn-green" onclick="finalizeExam('manual')">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="cheatModal">
+    <div class="modal-box">
+      <div class="modal-title">⚠️ Cảnh báo thoát màn hình!</div>
+      <div class="modal-desc" id="cheatModalDesc"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-3d btn-coral" onclick="closeCheatModal()">Tôi đã hiểu &amp; Quay lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MCQ_DATA = [
+      // LANGUAGE (Q11-Q20) - 0.2đ/câu
+      { id: 11, sec: "lang", q: "Question 11. <u>g</u> / <u>k</u> — Choose the word whose underlined part is pronounced differently:", options: ["kidding", "generate", "sponge", "oblige"], answer: 0, exp: "<b>kidding</b> phát âm là /k/ (hoặc /g/ ở âm khác); <b>generate, sponge, oblige</b> đều có chữ <b>g</b> phát âm là /dʒ/." },
+      { id: 12, sec: "lang", q: "Question 12. <u>ch</u> — Choose the word whose underlined part is pronounced differently:", options: ["chopstick", "chicken", "cheek", "character"], answer: 3, exp: "<b>character</b> phát âm là /k/; các từ còn lại phát âm là /tʃ/." },
+      { id: 13, sec: "lang", q: "Question 13. _______ you come to my house and teach me how to make healthy smoothies next Sunday?", options: ["Are", "Will", "Do", "Does"], answer: 1, exp: "Câu hỏi đề nghị/mời với <b>next Sunday</b> → dùng <b>Will</b>." },
+      { id: 14, sec: "lang", q: "Question 14. They are listening to ________ music at present.", options: ["a", "an", "the", "x"], answer: 3, exp: "Trước danh từ không đếm được chỉ thể loại chung (<b>music</b>) không dùng mạo từ → <b>x</b>." },
+      { id: 15, sec: "lang", q: "Question 15. _______ do you wash clothes? - Every week.", options: ["Which", "Who", "What", "How often"], answer: 3, exp: "Trả lời tần suất <b>Every week</b> → hỏi bằng <b>How often</b>." },
+      { id: 16, sec: "lang", q: "Question 16. If my father _______ smoking this month, his health will improve by next year.", options: ["quit", "will quit", "quits", "quitted"], answer: 2, exp: "Câu điều kiện loại 1: <b>If + S + V(s/es)</b> → chủ ngữ <b>my father</b> chia <b>quits</b>." },
+      { id: 17, sec: "lang", q: "Question 17. Arrange the dialogue:<br>a. Ally: Wow, it's beautiful and smells delicious!<br>b. Ally: Look, Brian! This sticky rice is so colorful!<br>c. Brian: That's five-color sticky rice, Ally. It's special for festivals.", options: ["a-b-c", "b-a-c", "b-c-a", "c-b-a"], answer: 2, exp: "Trình tự hợp lý: <b>b</b> (Ally chỉ món xôi) → <b>c</b> (Brian giải thích) → <b>a</b> (Ally khen)." },
+      { id: 18, sec: "lang", q: "Question 18. Xoe and Sap are _______ of Thai ethnic minority people.", options: ["modern dances", "jazz dances", "lion dances", "folk dances"], answer: 3, exp: "Xòe và Sạp là <b>múa dân gian</b> → <b>folk dances</b>." },
+      { id: 19, sec: "lang", q: "Question 19. We visit pagodas to bow to Buddha and ________ for a lucky new year.", options: ["place", "build", "pray", "dance"], answer: 2, exp: "<b>pray for</b>: cầu nguyện cho." },
+      { id: 20, sec: "lang", q: "Question 20. Social media has a huge _______ on how young people communicate and live today.", options: ["shadow", "impact", "mirror", "window"], answer: 1, exp: "<b>have a huge impact on</b>: có tác động lớn đến." },
+
+      // READING TASK 1 (Q21-Q25)
+      { id: 21, sec: "read1", q: "Question 21.", options: ["country house", "thatched house", "villa", "stilt house"], answer: 3, exp: "Nhà Rông là một kiểu nhà sàn lớn → <b>stilt house</b>." },
+      { id: 22, sec: "read1", q: "Question 22.", options: ["distinguished", "distinction", "distinctive", "distinctly"], answer: 2, exp: "Sau <b>The most</b> cần tính từ: <b>distinctive</b> (đặc trưng, nổi bật)." },
+      { id: 23, sec: "read1", q: "Question 23.", options: ["painting", "photo", "image", "portrait"], answer: 2, exp: "<b>image of the brilliant God of Sun</b>: hình ảnh Thần Mặt Trời." },
+      { id: 24, sec: "read1", q: "Question 24.", options: ["signal", "symbol", "sign", "scene"], answer: 1, exp: "<b>a symbol of the culture</b>: biểu tượng của nền văn hóa." },
+      { id: 25, sec: "read1", q: "Question 25.", options: ["design", "respect", "proud", "pride"], answer: 3, exp: "Sau mạo từ <b>a</b> cần danh từ: <b>pride</b> (niềm tự hào)." },
+
+      // READING TASK 2 (Q26-Q30)
+      { id: 26, sec: "read2", q: "Question 26. According to the passage, why is gift-giving important in Viet Nam?", options: ["Because it helps to establish a friendship.", "Because it's common in Vietnamese culture.", "Because it's the best way to build up a stable relationship.", "Because personal relationships play a vital role in Vietnamese culture."], answer: 3, exp: "Đoạn 1: <i>because of the significance of interpersonal relationships in Vietnamese culture</i>." },
+      { id: 27, sec: "read2", q: "Question 27. Which of the followings should not be a reason for gift-giving?", options: ["To show appreciation", "To bribe somebody", "To express gratitude", "To show affection"], answer: 1, exp: "Đoạn 2: <i>do not encourage corruption. There is a clear cut between gift-giving and bribery</i>." },
+      { id: 28, sec: "read2", q: "Question 28. When giving a gift, you should ______________.", options: ["wrap it in black or white paper", "give it in the business meeting", "never give sharp objects, such as knives or scissors", "avoid giving it on a private occasion"], answer: 2, exp: "Đoạn 4: tránh tặng kéo, dao và các vật sắc nhọn." },
+      { id: 29, sec: "read2", q: "Question 29. When receiving a gift, you should ______________.", options: ["always say \"thank you\"", "try to find what is it", "open it in front of the giver", "ask your host to open it"], answer: 0, exp: "Đoạn cuối: <i>Regardless of when it is opened or what it is, profuse thanks are always appropriate</i>." },
+      { id: 30, sec: "read2", q: "Question 30. Which of the following is NOT true about gift-giving customs in Viet Nam?", options: ["Gift-giving is a good way of strengthening relationships.", "Gifts for your partners should be given at private occasions.", "You should avoid giving anything sharp.", "It is considered rude not to open the gift in front of the giver."], answer: 3, exp: "Bài đọc nói người Việt có thể mở hoặc không mở quà ngay khi nhận, để tùy họ chọn." }
+    ];
+
+    const WRITING_DATA = [
+      { id: 31, q: "Question 31. Do morning exercises regularly. Your body will be fitter.", prefix: "If ", sample: "If you do morning exercises regularly, your body will be fitter." },
+      { id: 32, q: "Question 32. We plant more trees. We will have fresh air.", prefix: "If ", sample: "If we plant more trees, we will have fresh air." },
+      { id: 33, q: "Question 33. The lifestyle of some ethnic groups has changed. They still celebrate traditional festivals.", prefix: "Although ", sample: "Although the lifestyle of some ethnic groups has changed, they still celebrate traditional festivals." },
+      { id: 34, q: "Question 34. Phuong dances more skillfully. Her sister dances badly.", prefix: "Phuong ", sample: "Phuong dances more skillfully than her sister (does)." },
+      { id: 35, q: "Question 35. It's a good idea to follow a healthy lifestyle. It helps improve your well-being.", prefix: "It's a good idea ", sample: "It's a good idea to follow a healthy lifestyle because it helps improve your well-being." },
+      { id: 36, q: "Question 36. It’s not necessary for customers to tip for poor services.", prefix: "Customers don’t ", sample: "Customers don’t have to tip for poor services." },
+      { id: 37, q: "Question 37. My mother always keeps the house neat and tidy.", prefix: "My mother is in the habit ", sample: "My mother is in the habit of keeping the house neat and tidy." },
+      { id: 38, q: "Question 38. Last year we went to Thailand on Tet holiday.", prefix: "Last year we broke ", sample: "Last year we broke with tradition by going to Thailand on Tet holiday." },
+      { id: 39, q: "Question 39. If they don't practise a lot, they will lose the game.", prefix: "Unless ", sample: "Unless they practise a lot, they will lose the game." },
+      { id: 40, q: "Question 40. He is a more fluent Chinese speaker than I am.", prefix: "He speaks ", sample: "He speaks Chinese more fluently than I do / me." }
+    ];
+
+    let mcqAnswers = {};
+    let writingAnswers = {};
+    let totalSeconds = 40 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let examActive = false;
+    let violationCount = 0;
+    let lastViolationTime = 0;
+    let soundOn = true;
+    let audioCtx = null;
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = soundOn ? "🔊 Âm thanh: BẬT" : "🔇 Âm thanh: TẮT";
+    }
+    function playBeep(freq = 600, dur = 0.05) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchTab(tab) {
+      ["lang", "read", "write"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`panel-${t}`).style.display = t === tab ? "block" : "none";
+      });
+      window.scrollTo({ top: 140, behavior: "smooth" });
+    }
+
+    function buildQuestions() {
+      const letters = ["A", "B", "C", "D"];
+      const renderMcq = (item, targetId) => {
+        const box = document.createElement("div");
+        box.className = "q-block";
+        box.innerHTML = `<div class="q-label">${item.q}</div><div class="options-grid" id="opts-${item.id}"></div>`;
+        document.getElementById(targetId).appendChild(box);
+        const og = box.querySelector(`#opts-${item.id}`);
+        item.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+          btn.onclick = () => {
+            mcqAnswers[item.id] = idx;
+            og.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            playBeep(700, 0.045);
+            updateProgress();
+          };
+          og.appendChild(btn);
+        });
+      };
+
+      document.getElementById("langContainer").innerHTML = "";
+      document.getElementById("readTask1Container").innerHTML = "";
+      document.getElementById("readTask2Container").innerHTML = "";
+      MCQ_DATA.forEach(item => {
+        if (item.sec === "lang") renderMcq(item, "langContainer");
+        else if (item.sec === "read1") renderMcq(item, "readTask1Container");
+        else renderMcq(item, "readTask2Container");
+      });
+
+      const wc = document.getElementById("writingContainer");
+      wc.innerHTML = "";
+      WRITING_DATA.forEach(w => {
+        const box = document.createElement("div");
+        box.className = "q-block";
+        box.innerHTML = `
+          <div class="q-label">${w.q}</div>
+          <div class="writing-hint">→ ${w.prefix} ...</div>
+          <input type="text" class="writing-input" placeholder="Gõ câu trả lời đầy đủ vào đây..." oninput="saveWriting(${w.id}, this.value)" />
+        `;
+        wc.appendChild(box);
+      });
+    }
+
+    function saveWriting(id, val) {
+      writingAnswers[id] = val.trim();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const mcqDone = Object.keys(mcqAnswers).length;
+      const writeDone = Object.values(writingAnswers).filter(v => v.length > 0).length;
+      const totalDone = mcqDone + writeDone;
+      const pct = Math.round((totalDone / 30) * 100);
+      document.getElementById("doneCount").textContent = totalDone;
+      document.getElementById("fishCount").textContent = totalDone;
+      document.getElementById("fishPct").textContent = `${pct}%`;
+      document.getElementById("pondFill").style.width = `${pct}%`;
+      document.getElementById("swimFish").style.left = `${2 + (totalDone / 30) * 90}%`;
+    }
+
+    function startExam() {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        document.getElementById("homeError").classList.add("show");
+        playBeep(260, 0.14);
+        return;
+      }
+      document.getElementById("homeError").classList.remove("show");
+      mcqAnswers = {};
+      writingAnswers = {};
+      remainingSeconds = totalSeconds;
+      violationCount = 0;
+      examActive = true;
+      updateCheatHUD();
+      buildQuestions();
+      updateProgress();
+      switchTab("lang");
+      startTimer();
+      showScreen("gameScreen");
+    }
+
+    function restartExam() {
+      if (timerInterval) clearInterval(timerInterval);
+      examActive = false;
+      showScreen("homeScreen");
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) { remainingSeconds--; updateTimerUI(); }
+        else { clearInterval(timerInterval); finalizeExam("timeout"); }
+      }, 1000);
+    }
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+    function updateTimerUI() {
+      document.getElementById("timerVal").textContent = formatMMSS(remainingSeconds);
+      document.getElementById("timerPill").classList.toggle("danger", remainingSeconds <= 300);
+    }
+
+    function registerViolation() {
+      if (!examActive) return;
+      const now = Date.now();
+      if (now - lastViolationTime < 1500) return;
+      lastViolationTime = now;
+      violationCount++;
+      updateCheatHUD();
+      playBeep(260, 0.2);
+      if (violationCount >= 3) {
+        document.getElementById("cheatModal").classList.remove("show");
+        finalizeExam("cheat");
+      } else {
+        document.getElementById("cheatModalDesc").innerHTML =
+          `Hệ thống phát hiện bạn vừa rời màn hình làm bài (<strong>Lần ${violationCount}/3</strong>).<br>Nếu thoát thêm <strong>${3 - violationCount} lần</strong> nữa, bài thi sẽ tự động thu!`;
+        document.getElementById("cheatModal").classList.add("show");
+      }
+    }
+    function updateCheatHUD() {
+      document.getElementById("cheatCount").textContent = violationCount;
+      const pill = document.getElementById("cheatPill");
+      pill.className = "stat-pill stat-cheat";
+      if (violationCount === 1 || violationCount === 2) pill.classList.add("warn");
+      if (violationCount >= 3) pill.classList.add("danger");
+    }
+    function closeCheatModal() { document.getElementById("cheatModal").classList.remove("show"); }
+    document.addEventListener("visibilitychange", () => { if (document.hidden && examActive) registerViolation(); });
+    window.addEventListener("blur", () => { if (examActive) registerViolation(); });
+
+    function openSubmitModal() {
+      const totalDone = Object.keys(mcqAnswers).length + Object.values(writingAnswers).filter(v => v.length > 0).length;
+      const left = 30 - totalDone;
+      document.getElementById("submitModalDesc").innerHTML = left > 0
+        ? `Bạn còn <strong>${left} câu chưa làm</strong>. Bạn có chắc muốn thu cần và nộp bài không?`
+        : `Bạn đã làm đủ <strong>30/30 câu</strong>! Nộp bài để xem điểm trắc nghiệm và đáp án nhé!`;
+      document.getElementById("submitModal").classList.add("show");
+    }
+    function closeSubmitModal() { document.getElementById("submitModal").classList.remove("show"); }
+
+    function finalizeExam(reason) {
+      examActive = false;
+      if (timerInterval) clearInterval(timerInterval);
+      closeSubmitModal(); closeCheatModal();
+
+      let mcqCorrect = 0;
+      MCQ_DATA.forEach(item => { if (mcqAnswers[item.id] === item.answer) mcqCorrect++; });
+      const mcqScore = (mcqCorrect * 0.2).toFixed(1).replace(/\.0$/, "");
+      const writeDone = Object.values(writingAnswers).filter(v => v.length > 0).length;
+      const usedSec = totalSeconds - remainingSeconds;
+
+      let title = "🎣 Hoàn thành chuyến câu";
+      if (reason === "timeout") title = "Hết 40 phút – Tự động nộp bài";
+      if (reason === "cheat") title = "Vi phạm thoát màn hình (3/3) – Thu bài";
+
+      let rank = "Cần thủ chăm chỉ! 🐟";
+      if (mcqCorrect >= 18) rank = "Vua câu cá! 🏆";
+      else if (mcqCorrect >= 15) rank = "Tay câu xuất sắc! 🥇";
+      else if (mcqCorrect >= 10) rank = "Khá tốt! 🥈";
+
+      document.getElementById("resTitle").textContent = title;
+      document.getElementById("resTimestamp").textContent = `Nộp lúc: ${new Date().toLocaleString("vi-VN")}`;
+      document.getElementById("resScoreMcq").textContent = mcqScore;
+      document.getElementById("resRank").textContent = rank;
+      document.getElementById("resName").textContent = document.getElementById("studentName").value.trim() || "Học sinh";
+      document.getElementById("resClass").textContent = document.getElementById("studentClass").value.trim() || "--";
+      document.getElementById("resMcqCorrect").textContent = `${mcqCorrect} / 20 câu (${mcqScore}/4.0đ)`;
+      document.getElementById("resWriteDone").textContent = `${writeDone} / 10 câu (GV chấm)`;
+      document.getElementById("resDuration").textContent = formatMMSS(usedSec);
+      document.getElementById("resViolations").textContent = `${violationCount} / 3 lần`;
+
+      const rv = document.getElementById("reviewContainer");
+      rv.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      MCQ_DATA.forEach(item => {
+        const picked = mcqAnswers[item.id];
+        const ok = picked === item.answer;
+        const pickedTxt = picked === undefined ? "Chưa chọn" : `${letters[picked]}. ${item.options[picked]}`;
+        const d = document.createElement("div");
+        d.className = "review-item" + (ok ? "" : " wrong");
+        d.innerHTML = `
+          <div class="review-q">${item.q}</div>
+          <div class="review-ans">Bạn chọn: <span style="color:${ok ? '#15803d' : '#b91c1c'}">${pickedTxt}</span> | Đáp án đúng: <span style="color:#15803d">${letters[item.answer]}. ${item.options[item.answer]}</span></div>
+          <div class="review-exp">💡 ${item.exp}</div>`;
+        rv.appendChild(d);
+      });
+
+      WRITING_DATA.forEach(w => {
+        const ans = writingAnswers[w.id] || "(Chưa trả lời)";
+        const d = document.createElement("div");
+        d.className = "review-item writing";
+        d.innerHTML = `
+          <div class="review-q">${w.q}</div>
+          <div class="review-ans">Bài làm của em: <span style="color:#0369a1">${ans}</span></div>
+          <div class="review-exp">✅ Đáp án tham khảo: <strong>${w.sample}</strong></div>`;
+        rv.appendChild(d);
+      });
+
+      showScreen("resultScreen");
+    }
+
+    // Floating ocean bubbles
+    const bCanvas = document.getElementById("bubbleCanvas");
+    const bCtx = bCanvas.getContext("2d");
+    let bubbles = [];
+    function initBubbles() {
+      bCanvas.width = window.innerWidth; bCanvas.height = window.innerHeight;
+      bubbles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * bCanvas.width,
+        y: Math.random() * bCanvas.height,
+        r: Math.random() * 6 + 3,
+        s: Math.random() * 0.9 + 0.35
+      }));
+    }
+    function drawBubbles() {
+      bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+      bCtx.strokeStyle = "rgba(255,255,255,0.4)";
+      bCtx.fillStyle = "rgba(255,255,255,0.12)";
+      bubbles.forEach(b => {
+        bCtx.beginPath();
+        bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.stroke();
+        b.y -= b.s;
+        if (b.y < -10) { b.y = bCanvas.height + 10; b.x = Math.random() * bCanvas.width; }
+      });
+      requestAnimationFrame(drawBubbles);
+    }
+    window.addEventListener("resize", initBubbles);
+    window.onload = () => { initBubbles(); drawBubbles(); };
+  </script>
+</body>
+</html>
