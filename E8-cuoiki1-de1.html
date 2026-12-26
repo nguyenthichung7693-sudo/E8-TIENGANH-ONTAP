@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌻 PVZ ENGLISH TEST – TỔNG HỢP 3 ĐỀ – MS. CHUNG</title>
+  <style>
+    :root {
+      --lawn-1: #4ade80;
+      --lawn-2: #22c55e;
+      --lawn-dark: #15803d;
+      --wood: #78350f;
+      --wood-light: #b45309;
+      --sun: #facc15;
+      --danger: #dc2626;
+      --card: rgba(255, 253, 244, 0.97);
+      --text: #0f172a;
+      --shadow: 0 12px 28px rgba(20, 83, 45, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #166534 0%, #22c55e 45%, #4ade80 78%, #78350f 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+      overflow-x: hidden;
+    }
+
+    .app-container { max-width: 1020px; margin: 0 auto; padding: 12px; }
+
+    .top-header {
+      background: linear-gradient(180deg, #fef3c7, #fde68a);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      border: 4px solid #78350f;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      border: 3px solid #78350f;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    }
+    .brand-title { font-size: clamp(1.02rem, 2.2vw, 1.38rem); font-weight: 900; color: #14532d; line-height: 1.2; }
+    .brand-sub { font-size: 0.82rem; font-weight: 700; color: #78350f; }
+    .teacher-badge {
+      background: #14532d; color: #fef08a; padding: 6px 12px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 800; border: 2px solid #78350f;
+    }
+
+    .btn-3d {
+      border: 2.5px solid #451a03; border-radius: 12px; padding: 10px 18px;
+      font-size: 0.94rem; font-weight: 900; cursor: pointer; color: #fff;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit;
+    }
+    .btn-3d:active:not(:disabled) { transform: translateY(2px); }
+    .btn-3d:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-green { background: linear-gradient(180deg, #4ade80, #16a34a); box-shadow: 0 3px 0 #14532d; color: #052e16; }
+    .btn-sun { background: linear-gradient(180deg, #fde047, #eab308); box-shadow: 0 3px 0 #854d0e; color: #422006; }
+    .btn-red { background: linear-gradient(180deg, #f87171, #dc2626); box-shadow: 0 3px 0 #7f1d1d; }
+    .btn-wood { background: linear-gradient(180deg, #b45309, #78350f); box-shadow: 0 3px 0 #451a03; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 10px; }
+
+    .screen { display: none; animation: popIn 0.22s ease; }
+    .screen.active { display: block; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card); border-radius: 20px; padding: 20px;
+      box-shadow: var(--shadow); border: 4px solid #78350f;
+    }
+
+    /* HOME */
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; align-items: center; }
+    @media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } }
+    .hero-title { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 900; color: #14532d; margin-bottom: 8px; }
+    .hero-desc { font-size: 0.96rem; color: #334155; font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
+    .input-row { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .input-row { grid-template-columns: 1fr; } }
+    .field-group label { display: block; font-size: 0.84rem; font-weight: 800; color: #14532d; margin-bottom: 4px; text-align: left; }
+    .field-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 2.5px solid #16a34a; font-size: 1rem; font-weight: 700; outline: none; }
+    .field-input:focus { border-color: #78350f; background: #fefce8; }
+
+    .exam-selector {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .exam-selector { grid-template-columns: 1fr; } }
+    .exam-opt {
+      padding: 10px 12px; border-radius: 12px; border: 2.5px solid #94a3b8;
+      background: #fff; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+      text-align: left; transition: all 0.15s;
+    }
+    .exam-opt.active {
+      border-color: #16a34a; background: #dcfce7; color: #14532d;
+      box-shadow: 0 3px 0 #15803d;
+    }
+
+    .rule-note {
+      background: #fefce8; border: 2px dashed #b45309; color: #713f12;
+      padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; font-weight: 700;
+      margin-bottom: 14px; text-align: left; line-height: 1.5;
+    }
+    .inline-error { display: none; background: #fee2e2; color: #991b1b; border: 2px solid #dc2626; padding: 8px 12px; border-radius: 10px; font-weight: 800; font-size: 0.86rem; margin-bottom: 10px; text-align: left; }
+    .inline-error.show { display: block; }
+    .pvz-box {
+      background: repeating-linear-gradient(90deg, #4ade80, #4ade80 28px, #22c55e 28px, #22c55e 56px);
+      border-radius: 18px; padding: 18px; border: 4px solid #78350f; text-align: center;
+    }
+    .pvz-emojis { font-size: 3.1rem; letter-spacing: 6px; margin-bottom: 6px; }
+
+    /* LAWN BATTLEFIELD */
+    .lawn-arena {
+      position: relative; height: 96px;
+      background: repeating-linear-gradient(90deg, #4ade80 0px, #4ade80 48px, #22c55e 48px, #22c55e 96px);
+      border-radius: 16px; border: 4px solid #78350f;
+      box-shadow: var(--shadow); margin-bottom: 10px; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .lawn-house { position: absolute; left: 8px; font-size: 2.3rem; z-index: 2; }
+    .lawn-plant { position: absolute; left: 60px; font-size: 2.1rem; z-index: 2; transition: transform 0.2s; }
+    .lawn-plant.shoot { transform: scale(1.22) rotate(-8deg); }
+    .lawn-pea {
+      position: absolute; left: 95px; width: 14px; height: 14px; border-radius: 50%;
+      background: #bef264; border: 2px solid #14532d; opacity: 0; z-index: 3;
+    }
+    .lawn-pea.fire { animation: peaFly 0.45s linear forwards; }
+    @keyframes peaFly { 0% { opacity: 1; left: 95px; } 100% { opacity: 1; left: 88%; } }
+    .lawn-zombie {
+      position: absolute; right: 6%; font-size: 2.35rem; z-index: 2;
+      transition: right 0.4s ease, transform 0.2s ease;
+    }
+    .lawn-zombie.hit { transform: rotate(22deg) scale(0.85); filter: brightness(1.6); }
+    .lawn-status {
+      position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      background: rgba(20, 83, 45, 0.85); color: #fef08a; padding: 3px 12px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 900; white-space: nowrap;
+    }
+
+    /* HUD */
+    .hud-bar {
+      background: #fef3c7; border-radius: 14px; padding: 8px 12px;
+      border: 3px solid #78350f; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+    }
+    .hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px;
+      border-radius: 999px; font-weight: 900; font-size: 0.82rem; border: 2px solid #78350f; background: #fff;
+    }
+    .stat-sun { background: #fef08a; color: #422006; }
+    .stat-hp { background: #fee2e2; color: #991b1b; }
+    .stat-timer { background: #e0f2fe; color: #0c4a6e; min-width: 88px; justify-content: center; }
+    .stat-timer.danger { background: #fee2e2; color: #991b1b; }
+    .stat-cheat { background: #dcfce7; color: #14532d; }
+    .stat-cheat.warn { background: #fef3c7; color: #92400e; }
+    .stat-cheat.danger { background: #fee2e2; color: #991b1b; }
+
+    /* QUESTION AREA */
+    #questionCard { scroll-margin-top: 14px; }
+    .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .q-stage-tag { padding: 4px 12px; border-radius: 999px; font-weight: 900; font-size: 0.78rem; color: #fef08a; background: #14532d; border: 2px solid #78350f; }
+    .q-number { font-weight: 900; color: #78350f; font-size: 0.94rem; }
+
+    .passage-box {
+      background: #fefce8; border: 2px solid #b45309; border-left: 6px solid #16a34a;
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+      font-size: 0.93rem; line-height: 1.6; color: #1e293b; max-height: 220px; overflow-y: auto;
+    }
+    .passage-title { font-weight: 900; color: #14532d; margin-bottom: 4px; font-size: 0.86rem; text-transform: uppercase; }
+
+    .q-text {
+      font-size: clamp(1.02rem, 2vw, 1.2rem); font-weight: 800; color: #0f172a; line-height: 1.5;
+      margin-bottom: 12px; padding: 12px 14px; background: #ecfdf5; border-radius: 12px; border-left: 6px solid #16a34a;
+      white-space: pre-line;
+    }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
+    @media (max-width: 650px) { .options-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      background: #fff; border: 2.5px solid #94a3b8; border-radius: 12px; padding: 11px 13px;
+      font-size: 0.97rem; font-weight: 700; color: #0f172a; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; text-align: left; font-family: inherit;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #16a34a; background: #f0fdf4; }
+    .opt-btn:disabled { cursor: not-allowed; opacity: 0.95; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 3px 0 #15803d; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; box-shadow: 0 3px 0 #b91c1c; }
+    .opt-letter {
+      width: 32px; height: 32px; border-radius: 8px; background: #14532d; color: #fef08a;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+    }
+    .opt-btn.correct .opt-letter { background: #16a34a; color: #fff; }
+    .opt-btn.wrong .opt-letter { background: #dc2626; color: #fff; }
+
+    .write-box { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .write-input {
+      width: 100%; padding: 12px; border-radius: 10px; border: 2.5px solid #16a34a;
+      font-size: 1rem; font-weight: 700; outline: none; font-family: inherit;
+    }
+
+    .feedback-banner {
+      display: none; border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 0.93rem;
+      margin-bottom: 10px; line-height: 1.5;
+    }
+    .feedback-banner.show { display: block; animation: popIn 0.2s ease; }
+    .feedback-banner.ok { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .feedback-banner.no { background: #fee2e2; border: 2px solid #dc2626; color: #991b1b; }
+    .exp-box { margin-top: 6px; padding: 8px 10px; background: rgba(255,255,255,0.9); border-radius: 8px; font-size: 0.89rem; color: #1e293b; border-left: 4px solid #0284c7; }
+
+    .q-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+    .nav-panel { margin-top: 12px; padding-top: 10px; border-top: 2px dashed #b45309; }
+    .nav-title { font-size: 0.82rem; font-weight: 800; color: #78350f; margin-bottom: 6px; }
+    .nav-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+    .nav-dot {
+      width: 32px; height: 32px; border-radius: 8px; border: 2px solid #94a3b8; background: #fff;
+      font-weight: 800; font-size: 0.8rem; cursor: pointer; font-family: inherit;
+    }
+    .nav-dot.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .nav-dot.no { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .nav-dot.current { outline: 3px solid #eab308; transform: scale(1.08); }
+
+    /* RESULT */
+    .score-card {
+      background: #fefce8; border-radius: 20px; border: 4px solid #78350f; padding: 22px;
+      max-width: 620px; margin: 0 auto 18px; text-align: center; box-shadow: var(--shadow);
+    }
+    .big-score { font-size: 3.2rem; font-weight: 900; color: #15803d; line-height: 1; margin: 8px 0; }
+    .score-info-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); border-top: 2px solid #d97706;
+      border-bottom: 2px solid #d97706; text-align: left; margin: 12px 0;
+    }
+    .score-info-item { padding: 8px 10px; font-size: 0.88rem; border-bottom: 1px solid #fde68a; }
+    .score-info-item strong { color: #78350f; display: block; font-size: 0.72rem; text-transform: uppercase; }
+    .sheet-status { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; padding: 10px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; }
+
+    .review-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .filter-btn { padding: 6px 12px; border-radius: 999px; border: 2px solid #78350f; background: #fff; font-weight: 800; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+    .filter-btn.active { background: #14532d; color: #fef08a; }
+    .review-item { background: #f8fafc; border: 2px solid #e2e8f0; border-left: 5px solid #16a34a; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    .review-item.wrong { border-left-color: #dc2626; background: #fef2f2; }
+    .review-q { font-weight: 800; color: #0f172a; margin-bottom: 4px; font-size: 0.94rem; }
+    .review-exp { font-size: 0.86rem; color: #334155; background: #fff; padding: 6px 9px; border-radius: 6px; margin-top: 4px; border-left: 3px solid #16a34a; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(20, 83, 45, 0.72); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: #fefce8; border-radius: 18px; max-width: 400px; width: 100%; padding: 20px; text-align: center; border: 4px solid #78350f; }
+
+    .footer-credit { text-align: center; color: #fef08a; font-weight: 800; margin-top: 16px; font-size: 0.84rem; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">🌻</div>
+        <div>
+          <div class="brand-title">PLANTS VS. ZOMBIES – TỔNG HỢP 3 ĐỀ</div>
+          <div class="brand-sub">Chọn từng đề hoặc làm trọn bộ (65 câu) • Tự cuộn câu tiếp</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+        <div class="teacher-badge">👩‍🏫 Cô Nguyễn Thị Chung • Zalo: 0967087749</div>
+        <button type="button" id="soundBtn" class="btn-3d btn-wood btn-sm" onclick="toggleSound()">🔊 SFX: BẬT</button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="homeScreen" class="screen active">
+      <div class="card">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">🌻 Bảo Vệ Ngôi Nhà – 3 Đề Tổng Hợp!</h1>
+            <p class="hero-desc">
+              Chọn <strong>Đề 1</strong>, <strong>Đề 2</strong>, <strong>Đề 3</strong> hoặc làm <strong>Tất cả 3 đề</strong>. Đáp án <strong>A, B, C, D</strong> được đảo ngẫu nhiên. Bấm <strong>Câu tiếp theo</strong> tự động hiển thị đúng câu mới!
+            </p>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="studentName">👤 Họ và tên học sinh *</label>
+                <input type="text" id="studentName" class="field-input" placeholder="Ví dụ: Nguyễn Minh Anh" />
+              </div>
+              <div class="field-group">
+                <label for="studentClass">🏫 Lớp *</label>
+                <input type="text" id="studentClass" class="field-input" placeholder="Ví dụ: 8A1" />
+              </div>
+            </div>
+
+            <div style="font-size:0.84rem; font-weight:800; color:#14532d; margin-bottom:6px; text-align:left;">📚 Chọn đề muốn làm:</div>
+            <div class="exam-selector">
+              <button type="button" class="exam-opt active" id="opt-all" onclick="selectExam('all')">🔥 Tất cả 3 đề (65 câu)</button>
+              <button type="button" class="exam-opt" id="opt-de1" onclick="selectExam('de1')">🌿 Đề 1 (20 câu • Rong House)</button>
+              <button type="button" class="exam-opt" id="opt-de2" onclick="selectExam('de2')">🦁 Đề 2 (20 câu • Shishi-mai)</button>
+              <button type="button" class="exam-opt" id="opt-de3" onclick="selectExam('de3')">🏡 Đề 3 (25 câu • Stilt houses)</button>
+            </div>
+
+            <div id="homeError" class="inline-error">⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!</div>
+            <div class="rule-note">
+              🌱 <strong>Luật chơi PvZ:</strong> Thời gian <strong>45 phút</strong> • Mỗi câu chọn <strong>1 lần duy nhất</strong>.<br>
+              ✅ <strong>ĐÚNG:</strong> Cây bắn đậu hạ Zombie (+50 ☀️ Mặt Trời, +1 điểm).<br>
+              ❌ <strong>SAI:</strong> Zombie tiến sát ăn mất <strong>1 🧠 Não</strong> (hiện đáp án &amp; giải thích).<br>
+              📊 <strong>Tự động gửi điểm</strong> về Google Sheets của cô Chung • Chống thoát tab tối đa <strong>3 lần</strong>.
+            </div>
+            <button type="button" class="btn-3d btn-green" style="font-size:1.05rem; padding:12px 26px;" onclick="startExam()">
+              🌻 TRỒNG CÂY &amp; BẮT ĐẦU
+            </button>
+          </div>
+          <div class="pvz-box">
+            <div class="pvz-emojis">🌻🌱⚡🧟</div>
+            <div style="background:rgba(255,255,255,0.92); padding:8px; border-radius:10px; font-weight:900; color:#14532d; font-size:0.86rem;">
+              TỔNG HỢP 3 ĐỀ • QUY ĐỔI THANG 10
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="gameScreen" class="screen">
+      <div class="lawn-arena">
+        <div class="lawn-house">🏠</div>
+        <div class="lawn-plant" id="lawnPlant">🌱</div>
+        <div class="lawn-pea" id="lawnPea"></div>
+        <div class="lawn-zombie" id="lawnZombie">🧟</div>
+        <div class="lawn-status" id="lawnStatus">Sẵn sàng bảo vệ ngôi nhà!</div>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-stats">
+          <div class="stat-pill stat-timer" id="timerPill">⏱️ <span id="timerVal">45:00</span></div>
+          <div class="stat-pill stat-sun">☀️ <span id="sunCount">0</span></div>
+          <div class="stat-pill stat-hp">🧠 <span id="brainCount">5</span>/5</div>
+          <div class="stat-pill">✅ <span id="doneCount">0</span>/<span id="totalQ">0</span></div>
+          <div class="stat-pill stat-cheat" id="cheatPill">⚠️ Thoát: <span id="cheatCount">0</span>/3</div>
+        </div>
+        <button type="button" class="btn-3d btn-red btn-sm" onclick="openSubmitModal()">🏁 Nộp bài</button>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="q-header">
+          <div class="q-stage-tag" id="qTag">PHẦN</div>
+          <div class="q-number" id="qNumber">Câu 1 / 20</div>
+        </div>
+
+        <div id="passageContainer" class="passage-box" style="display:none;">
+          <div class="passage-title" id="passageTitle"></div>
+          <div id="passageBody"></div>
+        </div>
+
+        <div class="q-text" id="qText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="write-box" id="writeBox" style="display:none;">
+          <input type="text" id="writeInput" class="write-input" placeholder="Nhập câu viết lại của em vào đây..." />
+          <button type="button" class="btn-3d btn-sun btn-sm" style="align-self:flex-start;" onclick="submitWriting()">Kiểm tra câu viết</button>
+        </div>
+        <div class="feedback-banner" id="feedbackBanner"></div>
+
+        <div class="q-footer">
+          <button type="button" class="btn-3d btn-wood btn-sm" id="prevBtn" onclick="prevQuestion()">⬅️ Câu trước</button>
+          <span style="font-weight:700; color:#64748b; font-size:0.84rem;">Mỗi câu chỉ làm 1 lần</span>
+          <button type="button" class="btn-3d btn-green" id="nextBtn" onclick="nextQuestion()">Câu tiếp theo ➡️</button>
+        </div>
+
+        <div class="nav-panel">
+          <div class="nav-title">🗺️ Danh sách câu hỏi (Xanh: Đúng • Đỏ: Sai):</div>
+          <div class="nav-grid" id="navGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="resultScreen" class="screen">
+      <div class="score-card">
+        <div style="font-size:0.84rem; font-weight:900; color:#15803d; text-transform:uppercase;">🌻 KẾT QUẢ – PLANTS VS. ZOMBIES ENGLISH TEST</div>
+        <div style="font-size:1.3rem; font-weight:900; color:#0f172a; margin-top:4px;" id="resTitle">Hoàn thành</div>
+        <div style="font-size:0.82rem; color:#64748b;" id="resTimestamp">--/--/----</div>
+        <div class="big-score"><span id="resScore10">0</span><span style="font-size:1.25rem; color:#64748b;"> / 10</span></div>
+        <div class="score-info-grid">
+          <div class="score-info-item"><strong>Họ và tên</strong><span id="resName">--</span></div>
+          <div class="score-info-item"><strong>Lớp</strong><span id="resClass">--</span></div>
+          <div class="score-info-item"><strong>✅ Số câu đúng</strong><span id="resCorrect">0 / 0</span></div>
+          <div class="score-info-item"><strong>☀️ Điểm Mặt Trời</strong><span id="resSun">0</span></div>
+          <div class="score-info-item"><strong>Thời gian</strong><span id="resDuration">00:00</span></div>
+          <div class="score-info-item"><strong>Thoát màn hình</strong><span id="resViolations">0 / 3</span></div>
+        </div>
+        <div class="sheet-status">
+          ✅ Điểm đã được <strong>tự động gửi về Google Sheets của cô Nguyễn Thị Chung</strong>!
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-bottom:16px;">
+        <button type="button" class="btn-3d btn-sun" onclick="restartExam()">🔄 Quay lại chọn đề / Làm lại</button>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.15rem; font-weight:900; color:#14532d; margin-bottom:10px;">📘 Đáp án &amp; Giải thích chi tiết</h2>
+        <div class="review-controls">
+          <button type="button" class="filter-btn active" id="flt-all" onclick="filterReview('all')">Tất cả</button>
+          <button type="button" class="filter-btn" id="flt-wrong" onclick="filterReview('wrong')">Câu sai / Bỏ trống</button>
+          <button type="button" class="filter-btn" id="flt-correct" onclick="filterReview('correct')">Câu đúng</button>
+        </div>
+        <div id="reviewContainer"></div>
+      </div>
+    </section>
+
+    <div class="footer-credit">🌻 Plants vs. Zombies English Test (3 Đề Tổng Hợp) • Cô Nguyễn Thị Chung (Zalo: 0967087749)</div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="submitModal">
+    <div class="modal-box">
+      <div style="font-size:1.2rem; font-weight:900; color:#14532d; margin-bottom:8px;">🌻 Xác nhận nộp bài?</div>
+      <div id="submitModalDesc" style="color:#334155; font-weight:600; margin-bottom:14px;"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button type="button" class="btn-3d btn-wood btn-sm" onclick="document.getElementById('submitModal').classList.remove('show')">Làm tiếp</button>
+        <button type="button" class="btn-3d btn-green btn-sm" onclick="finalizeExam('manual')">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="cheatModal">
+    <div class="modal-box">
+      <div style="font-size:1.2rem; font-weight:900; color:#dc2626; margin-bottom:8px;">⚠️ Cảnh báo thoát màn hình!</div>
+      <div id="cheatModalDesc" style="color:#334155; font-weight:600; margin-bottom:14px;"></div>
+      <button type="button" class="btn-3d btn-red btn-sm" onclick="document.getElementById('cheatModal').classList.remove('show')">Quay lại làm bài</button>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz-o2OnhNRY3__3IHZIZTpP8ZaKav9W0JkBgyhePxwgzT2p2ZFiPjpwc1eNYfzlCSpOmw/exec";
+
+    const PASSAGES = {
+      rong: {
+        title: "Đề 1 – Reading I: The Rong House",
+        body: `The Rong House can only be found in villages to the north of the Central Highlands, especially in Gia Lai and Kon Tum provinces. It is a large, imposing, beautifully decorated stilt house built <b>(1)</b> _______ the middle of the village. It is where community activities take place, meetings, wedding ceremonies, or praying ceremonies. It is also the place for reception of guests. The Rong House of each ethnic group has its own architectural style, design, and decor. Yet there are shared <b>(2)</b> _______. In the village, it is often the biggest house roofed with yellow-dried thatch leaves and having 8 big wood columns. The rafters are decorated with patterns of bright colours, depicting religious scenes, legendary stories about ancient heroes, stylized animals, and other familiar things of the village life. The most distinction of the decor of the Rong House is the <b>(3)</b> _______ of the brilliant God of Sun. The Rong House is a <b>(4)</b> _______ of the culture of Central Highlanders, an age-old and stable culture. The bigger the house, the wealthier the village is. It is a <b>(5)</b> _______ of the whole village.`
+      },
+      customs: {
+        title: "Đề 1 – Reading II: Customs and Traditions",
+        body: `Customs and traditions play an important role in shaping a nation’s culture and lifestyle. They are passed down from generation to generation and help people understand their origins as well as the values of their community. In Viet Nam, many customs are closely connected with family life and respect for others. One of the most common traditions is showing respect for elders. Young people are taught to greet older people politely, use respectful language, and listen to their advice in daily life.<br><br>Another important tradition is family gathering during special occasions, especially Tet Holiday. During this time, family members return home to reunite with their relatives. They clean and decorate their houses, prepare traditional food, and share stories about their lives. These activities help strengthen family bonds and create a sense of belonging.<br><br>Although modern lifestyles have changed the way people live, many customs and traditions are still valued today. Young people may enjoy modern entertainment and technology, but they are encouraged to take part in traditional events. Preserving customs and traditions is necessary because they help maintain cultural identity and pass positive values on to future generations.`
+      },
+      shishimai: {
+        title: "Đề 2 – Reading I: Shishi-mai (Lion Dance)",
+        body: `The lion dance is called shishi-mai in Japanese. People <b>(21)</b>_______ it during New Year celebrations. Shishi-mai groups also perform at other important occasions such as <b>(22)</b> ______ and weddings. Most forms of shishi-mai <b>(23)</b> _____ one or more people performing the dance. The performers are excellent at acrobatics. One person controls the lion’s head and the other moves the lion’s <b>(24)</b> _______. The lion dances to the sounds of flutes and drums. The drummers and flute players often follow the lion around, <b>(25)</b> ______ they do not dance with it.<br>The Japanese perform shishi-mai to chase away bad spirits and to bring good luck.`
+      },
+      bangkok: {
+        title: "Đề 2 – Reading II: Lifestyle in Bangkok",
+        body: `The lifestyle in Bangkok is quite different. I think that living in Bangkok is very exciting. I haven’t lived here all my life. My family came here when I was three. But now it is my home. Nearly all my friends live here. It is our capital city, and very big. From morning till night there are crowds of people on the main streets. Some parts of the city are very noisy. I have a long journey to school every day, but I don’t mind because it is so interesting. There’s always something happening in the streets. There are all kinds of people selling things – fruits, flowers, cooked food, clothes, - everything you could imagine. I really enjoy the excitement of the crowded streets and large modern buildings. I love walking around the streets at the weekend with some other boys from my class.`
+      },
+      stilt: {
+        title: "Đề 3 – Reading I: Stilt houses",
+        body: `Stilt houses are popular among different ethnic minority groups, from the Thai in the Northern Highlands to the Khmer in the Mekong Delta. The houses come in different sizes and styles, and show the traditional culture of their <b>(21)</b> _________.<br>Stilt houses are made from natural materials like wood, bamboo, and leaves. They stand <b>(22)</b> _________ strong posts, about two or three metres above the ground. This allows them <b>(23)</b> _________ people safe from wild animals. People climb a seven- or nine-step staircase to enter the house. The most important place in the house is the kitchen. It has an open fire in the middle of the house. It is the place for family gatherings and receiving guests.<br>The stilt houses of the Tay and Nung usually overlook a field; <b>(24)</b> _________, the stilt houses of the Thai face mountains or a forest. <b>(25)</b> _________ Bahnar and Ede have a communal house (called a Rong house) as the heart of their village. These communal houses are the largest and tallest ones in the village.`
+      },
+      village: {
+        title: "Đề 3 – Reading II: A village festival day",
+        body: `I live in a small village in northern Viet Nam. Every year, people in my village look forward to the third day of Tet. It is one of our most important festival days.<br>In the morning, we gather along the riverside to watch some competitions. First, there is a special boat race. Some team members cook rice on the boat while others row the boat as fast as they can. The fastest team with well-cooked rice wins the race. Then, the referee releases a duck into the middle of the river. Contestants jump into the river to catch it. The atmosphere becomes loud with the sound of drums and cheers of festival goers.<br>At noon, there is a village party at the communal house for the elders. Each family also holds a home party. We cook traditional dishes like sticky rice and steamed chicken. Sometimes, we include food that children love, such as bun cha or even pizzas!<br>The village festival helps us maintain our traditions, connect with other people, and strengthen our family bonds.`
+      }
+    };
+
+    const BANK = [
+      // ===== ĐỀ 1 (20 câu) =====
+      { exam: "de1", tag: "ĐỀ 1 • PHONETICS", q: "Choose the word whose underlined part (<u>g</u>) is pronounced differently:", options: ["<u>g</u>roup", "jun<u>g</u>le", "ne<u>g</u>ative", "forei<u>g</u>n"], answer: 3, exp: "Trong <b>foreign</b>, chữ <b>g</b> là âm câm (/ˈfɒrən/). Các từ còn lại phát âm là /ɡ/." },
+      { exam: "de1", tag: "ĐỀ 1 • PHONETICS", q: "Choose the word whose underlined part (<u>n</u>) is pronounced differently:", options: ["<u>n</u>ormal", "lo<u>n</u>gevity", "mo<u>n</u>key", "mo<u>n</u>ey"], answer: 2, exp: "Trong <b>monkey</b> (/ˈmʌŋki/), chữ <b>n</b> phát âm là /ŋ/. Các từ còn lại phát âm là /n/." },
+      { exam: "de1", tag: "ĐỀ 1 • VOCAB & GRAMMAR", q: "Viet Nam has 54 ethnic _______.", options: ["groups", "levels", "costumes", "fields"], answer: 0, exp: "Cụm từ cố định: <b>ethnic groups</b> (các dân tộc)." },
+      { exam: "de1", tag: "ĐỀ 1 • VOCAB & GRAMMAR", q: "Children are _______ on their parents for care and support.", options: ["dependent", "depend", "independence", "dependence"], answer: 0, exp: "Sau <i>are</i> cần tính từ: <b>be dependent on sb</b> (phụ thuộc vào ai)." },
+      { exam: "de1", tag: "ĐỀ 1 • VOCAB & GRAMMAR", q: "Many people visit ________ to take pictures with the blooming flowers.", options: ["Buddhist temples", "flower villages", "ornamental tree", "kumquat"], answer: 1, exp: "<b>flower villages</b>: các làng hoa." },
+      { exam: "de1", tag: "ĐỀ 1 • VOCAB & GRAMMAR", q: "______ is it from the centre to the Museum of Ethnology? ~ It’s about seven kilometers.", options: ["How long", "How far", "How often", "How much"], answer: 1, exp: "Hỏi khoảng cách dùng <b>How far</b>." },
+      { exam: "de1", tag: "ĐỀ 1 • VOCAB & GRAMMAR", q: "Is there ________ boat race at the festival?", options: ["an", "the", "a", "Ø"], answer: 2, exp: "<i>boat race</i> số ít, bắt đầu bằng phụ âm /b/ → dùng <b>a</b>." },
+      { exam: "de1", tag: "ĐỀ 1 • VOCAB & GRAMMAR", q: "Tet is an occasion for family _______ in Viet Nam.", options: ["visiting", "meeting", "reunions", "seeings"], answer: 2, exp: "<b>family reunions</b>: sum họp gia đình." },
+      { exam: "de1", tag: "ĐỀ 1 • VOCAB & GRAMMAR", q: "If you tell me your secret, I promise I _____________ anyone!", options: ["am not telling", "doesn’t tell", "won't tell", "am telling"], answer: 2, exp: "Điều kiện loại 1 kết hợp lời hứa → <b>won't tell</b>." },
+      { exam: "de1", tag: "ĐỀ 1 • VOCAB & GRAMMAR", q: "We will go to Ho Chi Minh City by _______ plane.", options: ["an", "the", "a", "Ø"], answer: 3, exp: "Trước phương tiện giao thông sau <b>by</b> không dùng mạo từ (<b>Ø</b>)." },
+      { exam: "de1", tag: "ĐỀ 1 • READING I (1)", passageKey: "rong", q: "Fill in blank (1): ...built (1) _______ the middle of the village.", options: ["on", "at", "in", "under"], answer: 2, exp: "<b>in the middle of</b>: ở chính giữa." },
+      { exam: "de1", tag: "ĐỀ 1 • READING I (2)", passageKey: "rong", q: "Fill in blank (2): Yet there are shared (2) _______.", options: ["designs", "cultures", "customs", "features"], answer: 3, exp: "<b>shared features</b>: những đặc điểm chung." },
+      { exam: "de1", tag: "ĐỀ 1 • READING I (3)", passageKey: "rong", q: "Fill in blank (3): ...is the (3) _______ of the brilliant God of Sun.", options: ["painting", "photo", "image", "portrait"], answer: 2, exp: "<b>image</b>: hình ảnh, biểu tượng." },
+      { exam: "de1", tag: "ĐỀ 1 • READING I (4)", passageKey: "rong", q: "Fill in blank (4): The Rong House is a (4) _______ of the culture of Central Highlanders...", options: ["signal", "symbol", "sign", "scene"], answer: 1, exp: "<b>a symbol of</b>: một biểu tượng của." },
+      { exam: "de1", tag: "ĐỀ 1 • READING I (5)", passageKey: "rong", q: "Fill in blank (5): It is a (5) _______ of the whole village.", options: ["design", "respect", "proud", "pride"], answer: 3, exp: "Sau <i>a</i> cần danh từ: <b>pride</b> (niềm tự hào)." },
+      { exam: "de1", tag: "ĐỀ 1 • READING II", passageKey: "customs", q: "What is the passage mainly about?", options: ["Modern entertainment", "Family meals", "Our customs and traditions", "Teenagers’ hobbies"], answer: 2, exp: "Toàn bài nói về phong tục và truyền thống (<b>Our customs and traditions</b>)." },
+      { exam: "de1", tag: "ĐỀ 1 • READING II", passageKey: "customs", q: "Why are customs and traditions important?", options: ["They help people become richer", "They help people understand their origins and values", "They make life more modern", "They change people’s lifestyles quickly"], answer: 1, exp: "Giúp con người hiểu về cội nguồn và giá trị cộng đồng." },
+      { exam: "de1", tag: "ĐỀ 1 • READING II", passageKey: "customs", q: "What do families often do during Tet Holiday?", options: ["Stay at home alone", "Travel abroad", "Gather together and prepare traditional food", "Spend time using technology"], answer: 2, exp: "Quây quần, dọn dẹp và chuẩn bị món ăn truyền thống." },
+      { exam: "de1", tag: "ĐỀ 1 • READING II", passageKey: "customs", q: "What can be inferred from the passage about young people today?", options: ["They completely ignore customs and traditions.", "They prefer traditional activities to modern ones.", "They enjoy modern lifestyles but are encouraged to keep traditions.", "They are not interested in family activities."], answer: 2, exp: "Họ thích lối sống hiện đại nhưng vẫn được khuyến khích tham gia sự kiện truyền thống." },
+      { exam: "de1", tag: "ĐỀ 1 • READING II", passageKey: "customs", q: "Why does the writer think customs and traditions should be preserved?", options: ["Because they help maintain cultural identity and pass values to future generations", "Because they are old and interesting", "Because they replace modern lifestyles", "Because they make people spend more time together"], answer: 0, exp: "Giúp duy trì bản sắc văn hóa và truyền lại giá trị cho thế hệ sau." },
+
+      // ===== ĐỀ 2 (20 câu) =====
+      { exam: "de2", tag: "ĐỀ 2 • PHONOLOGY", q: "Choose the word whose underlined part (<u>k</u>) is pronounced differently:", options: ["<u>k</u>now", "<u>k</u>nife", "<u>k</u>nowledge", "<u>k</u>ind"], answer: 3, exp: "Trong <i>know, knife, knowledge</i>, chữ <b>k</b> là âm câm. Trong <b>kind</b>, chữ <b>k</b> phát âm là /k/." },
+      { exam: "de2", tag: "ĐỀ 2 • PHONOLOGY", q: "Choose the word whose underlined part (<u>n</u>) is pronounced differently:", options: ["la<u>n</u>d", "ceremo<u>n</u>y", "tha<u>n</u>k", "lo<u>n</u>gevity"], answer: 2, exp: "Trong <b>thank</b> (/θæŋk/), chữ <b>n</b> phát âm là /ŋ/. Các từ còn lại phát âm là /n/." },
+      { exam: "de2", tag: "ĐỀ 2 • VOCAB & GRAMMAR", q: "The _____________ minority peoples have their own customs and traditions.", options: ["ethnic", "cultural", "basic", "diverse"], answer: 0, exp: "<b>ethnic minority peoples</b>: các dân tộc thiểu số." },
+      { exam: "de2", tag: "ĐỀ 2 • VOCAB & GRAMMAR", q: "________ ethnic group has the larger population, the Tay or Ede?", options: ["Which", "Who", "When", "How"], answer: 0, exp: "Hỏi lựa chọn giữa 2 đối tượng (<i>the Tay or Ede</i>) → dùng <b>Which</b>." },
+      { exam: "de2", tag: "ĐỀ 2 • VOCAB & GRAMMAR", q: "When visiting a family home in some countries, you should bring ____ small gift with you.", options: ["an", "the", "Φ", "a"], answer: 3, exp: "<i>small gift</i> là danh từ số ít, bắt đầu bằng phụ âm /s/ → dùng <b>a</b>." },
+      { exam: "de2", tag: "ĐỀ 2 • VOCAB & GRAMMAR", q: "_____ you hurry up, you won’t catch the bus.", options: ["Although", "Because", "Unless", "Moreover"], answer: 2, exp: "<b>Unless</b> (= If ... not): Nếu bạn không nhanh lên, bạn sẽ không bắt kịp xe buýt." },
+      { exam: "de2", tag: "ĐỀ 2 • VOCAB & GRAMMAR", q: "If you don’t go to sleep early, you ______ very tired tomorrow.", options: ["are", "were", "have been", "will be"], answer: 3, exp: "Câu điều kiện loại 1: If + S + V(s/es), S + <b>will + V</b>." },
+      { exam: "de2", tag: "ĐỀ 2 • VOCAB & GRAMMAR", q: "If we don't save electricity, we will have to pay ______ money.", options: ["many", "lot of", "a", "much"], answer: 3, exp: "<i>money</i> là danh từ không đếm được → dùng <b>much</b>." },
+      { exam: "de2", tag: "ĐỀ 2 • VOCAB & GRAMMAR", q: "Tet is an occasion for people to show their ______ to their ancestors.", options: ["society", "respect", "remember", "reserved"], answer: 1, exp: "<b>show respect to sb</b>: bày tỏ lòng kính trọng với ai." },
+      { exam: "de2", tag: "ĐỀ 2 • VOCAB & GRAMMAR", q: "The tribal women know how to _________ these threads into beautiful clothes.", options: ["weave", "make", "cut", "knit"], answer: 0, exp: "<b>weave threads into clothes</b>: dệt sợi thành vải/quần áo." },
+      { exam: "de2", tag: "ĐỀ 2 • READING I (21)", passageKey: "shishimai", q: "Fill in blank (21): People (21)_______ it during New Year celebrations.", options: ["watches", "perform", "have", "take"], answer: 1, exp: "<b>perform</b> (biểu diễn múa lân) đi với chủ ngữ số nhiều <i>People</i>." },
+      { exam: "de2", tag: "ĐỀ 2 • READING I (22)", passageKey: "shishimai", q: "Fill in blank (22): ...important occasions such as (22) ______ and weddings.", options: ["funeral", "birthday", "meeting", "business openings"], answer: 3, exp: "<b>business openings</b>: lễ khai trương (phù hợp với múa lân cầu may)." },
+      { exam: "de2", tag: "ĐỀ 2 • READING I (23)", passageKey: "shishimai", q: "Fill in blank (23): Most forms of shishi-mai (23) _____ one or more people performing the dance.", options: ["have", "has", "take", "takes"], answer: 0, exp: "Chủ ngữ số nhiều <i>Most forms</i> → dùng <b>have</b>." },
+      { exam: "de2", tag: "ĐỀ 2 • READING I (24)", passageKey: "shishimai", q: "Fill in blank (24): One person controls the lion’s head and the other moves the lion’s (24) _______.", options: ["legs", "arms", "body", "tails"], answer: 2, exp: "Một người điều khiển đầu lân, người kia điều khiển thân lân (<b>body</b>)." },
+      { exam: "de2", tag: "ĐỀ 2 • READING I (25)", passageKey: "shishimai", q: "Fill in blank (25): ...follow the lion around, (25) ______ they do not dance with it.", options: ["and", "but", "or", "for"], answer: 1, exp: "Hai vế tương phản nhau → dùng <b>but</b> (nhưng)." },
+      { exam: "de2", tag: "ĐỀ 2 • READING II", passageKey: "bangkok", q: "When did the writer move to Bangkok?", options: ["When he was three months years old", "At the age of three", "When he was in grade three", "At the age of thirteen"], answer: 1, exp: "<i>“My family came here when I was three.”</i> → <b>At the age of three</b>." },
+      { exam: "de2", tag: "ĐỀ 2 • READING II", passageKey: "bangkok", q: "What does the word “main” in the paragraph mean?", options: ["quiet", "minor", "major", "clean"], answer: 2, exp: "<b>main = major</b>: chính, lớn." },
+      { exam: "de2", tag: "ĐỀ 2 • READING II", passageKey: "bangkok", q: "Why doesn’t the writer mind the long journey to his school?", options: ["Because he can see many boring things in the streets.", "Because he can see many interesting things in the streets.", "Because there are all kinds of people selling things.", "Because he can enjoy cooked food in the streets."], answer: 1, exp: "<i>“but I don’t mind because it is so interesting.”</i>" },
+      { exam: "de2", tag: "ĐỀ 2 • READING II", passageKey: "bangkok", q: "Which of the following sentences is NOT true?", options: ["The writer was born in Bangkok.", "Bangkok is the capital city of Thailand.", "The writer’s house is very far from his school.", "Almost streets in Bangkok are crowded and busy."], answer: 0, exp: "Tác giả không sinh ra ở Bangkok (gia đình chuyển đến khi tác giả lên 3 tuổi)." },
+      { exam: "de2", tag: "ĐỀ 2 • READING II", passageKey: "bangkok", q: "Who does the writer walk around the streets at weekends with?", options: ["His sister", "His brother", "His cousin", "His classmates"], answer: 3, exp: "<i>“with some other boys from my class”</i> → <b>His classmates</b>." },
+
+      // ===== ĐỀ 3 (22 trắc nghiệm + 3 viết lại câu) =====
+      { exam: "de3", tag: "ĐỀ 3 • LANGUAGE", q: "Choose the word whose underlined part (<u>ng</u>/<u>g</u>) is pronounced differently:", options: ["bri<u>ng</u>", "lo<u>ng</u>evity", "spri<u>ng</u>", "si<u>ng</u>"], answer: 1, exp: "Trong <b>longevity</b> (/lɒnˈdʒevəti/), chữ <b>n</b> phát âm là /n/. Các từ còn lại có đuôi <i>-ng</i> phát âm là /ŋ/." },
+      { exam: "de3", tag: "ĐỀ 3 • LANGUAGE", q: "Choose the word whose underlined part (<u>u</u>) is pronounced differently:", options: ["st<u>u</u>dy", "ad<u>u</u>lt", "h<u>u</u>g", "st<u>u</u>dent"], answer: 3, exp: "Trong <b>student</b> (/ˈstjuːdnt/), chữ <b>u</b> phát âm là /juː/. Các từ còn lại phát âm là /ʌ/." },
+      { exam: "de3", tag: "ĐỀ 3 • VOCAB & GRAMMAR", q: "Traditionally, the Vietnamese prepare _____ to worship their ancestors during Tet.", options: ["decoration", "offerings", "worshipping", "collection"], answer: 1, exp: "<b>offerings</b>: đồ cúng, lễ vật." },
+      { exam: "de3", tag: "ĐỀ 3 • VOCAB & GRAMMAR", q: "In many Vietnamese villages, people put up a _____ in the yard of the communal house to welcome Tet.", options: ["bamboo pole", "barrier", "fight", "wood"], answer: 0, exp: "<b>bamboo pole</b>: cây nêu (dựng trước sân đình/nhà ngày Tết)." },
+      { exam: "de3", tag: "ĐỀ 3 • VOCAB & GRAMMAR", q: "The increase in obesity is a result of poor diet and a(n) ______ lifestyle.", options: ["health", "healthy", "healthily", "unhealthy"], answer: 3, exp: "Cần tính từ mang nghĩa xấu đi cùng <i>obesity</i> (béo phì): <b>unhealthy</b> (không lành mạnh)." },
+      { exam: "de3", tag: "ĐỀ 3 • VOCAB & GRAMMAR", q: "There are only _________ villagers who know how to use the combine harvester.", options: ["a few", "many", "a little", "much"], answer: 0, exp: "<i>villagers</i> là danh từ đếm được số nhiều, đi với <i>only</i> → dùng <b>a few</b> (một vài)." },
+      { exam: "de3", tag: "ĐỀ 3 • VOCAB & GRAMMAR", q: "There were lots of interesting folk games, _______ Kenny stayed a little longer to join them.", options: ["but", "because", "so", "however"], answer: 2, exp: "Chỉ kết quả → dùng <b>so</b> (vì vậy)." },
+      { exam: "de3", tag: "ĐỀ 3 • VOCAB & GRAMMAR", q: "In Viet Nam, students usually greet teachers _________ their title, not their names.", options: ["for", "with", "on", "by"], answer: 3, exp: "<b>greet sb by their title</b>: chào ai bằng chức danh/danh xưng." },
+      { exam: "de3", tag: "ĐỀ 3 • VOCAB & GRAMMAR", q: "If you stay awake all night, you ______ very tired tomorrow.", options: ["are", "will be", "were", "would be"], answer: 1, exp: "Câu điều kiện loại 1 → <b>will be</b>." },
+      { exam: "de3", tag: "ĐỀ 3 • VOCAB & GRAMMAR", q: "I always enjoy __________ to my grandfather. He always tells me great stories.", options: ["to talk", "to talking", "talking", "talk"], answer: 2, exp: "Sau <b>enjoy</b> + V-ing → <b>talking</b>." },
+      { exam: "de3", tag: "ĐỀ 3 • READING I (21)", passageKey: "stilt", q: "Fill in blank (21): ...show the traditional culture of their (21) _________.", options: ["visitors", "owners", "builders", "neighbours"], answer: 1, exp: "<b>owners</b>: những người chủ (ngôi nhà sàn)." },
+      { exam: "de3", tag: "ĐỀ 3 • READING I (22)", passageKey: "stilt", q: "Fill in blank (22): They stand (22) _________ strong posts...", options: ["on", "in", "at", "by"], answer: 0, exp: "<b>stand on strong posts</b>: đứng/dựa trên những cột vững chắc." },
+      { exam: "de3", tag: "ĐỀ 3 • READING I (23)", passageKey: "stilt", q: "Fill in blank (23): This allows them (23) _________ people safe from wild animals.", options: ["keep", "to keep", "keeping", "kept"], answer: 1, exp: "Cấu trúc: <b>allow sb/sth + to V</b> → <b>to keep</b>." },
+      { exam: "de3", tag: "ĐỀ 3 • READING I (24)", passageKey: "stilt", q: "Fill in blank (24): ...overlook a field; (24) _________, the stilt houses of the Thai face mountains...", options: ["therefore", "because", "so", "however"], answer: 3, exp: "Chỉ sự đối lập giữa nhà sàn Tày/Nùng và Thái → <b>however</b> (tuy nhiên)." },
+      { exam: "de3", tag: "ĐỀ 3 • READING I (25)", passageKey: "stilt", q: "Fill in blank (25): (25) _________ Bahnar and Ede have a communal house...", options: ["Ø (no article)", "A", "The", "An"], answer: 2, exp: "Trước tên dân tộc nói chung (<i>the Bahnar, the Ede</i>) dùng <b>The</b>." },
+      { exam: "de3", tag: "ĐỀ 3 • READING II", passageKey: "village", q: "What is the text mainly about?", options: ["A family tradition.", "A local tradition.", "A cooking contest.", "A home party."], answer: 1, exp: "Bài viết nói về ngày hội làng địa phương (<b>A local tradition</b>)." },
+      { exam: "de3", tag: "ĐỀ 3 • READING II", passageKey: "village", q: "The phrase “releases a duck” in the text is closest in meaning to _____.", options: ["catches it", "takes it home", "steams it", "gives it freedom"], answer: 3, exp: "<b>release</b>: thả ra = <b>gives it freedom</b>." },
+      { exam: "de3", tag: "ĐỀ 3 • READING II", passageKey: "village", q: "The word “loud” in the passage is opposite in meaning to _______.", options: ["exciting", "noisy", "quiet", "crowded"], answer: 2, exp: "<b>loud</b> (ồn ào, to tiếng) ≠ <b>quiet</b> (yên tĩnh)." },
+      { exam: "de3", tag: "ĐỀ 3 • READING II", passageKey: "village", q: "What does the word “it” in paragraph 2 refer to?", options: ["the duck", "the referee", "the boat", "the river"], answer: 0, exp: "<i>“releases a duck... catch <b>it</b>”</i> → <b>the duck</b>." },
+      { exam: "de3", tag: "ĐỀ 3 • READING II", passageKey: "village", q: "Which statement is TRUE according to the passage?", options: ["The festival is held every month.", "Only elders join the village party.", "Children do not like the festival food.", "The festival helps strengthen family relationships."], answer: 3, exp: "Câu cuối: <i>“strengthen our family bonds.”</i>" },
+      { exam: "de3", tag: "ĐỀ 3 • WRITING (Arrangement)", q: "a. John: You’re welcome.\nb. Mary: Thank you. That’s so kind of you.\nc. John: Would you like me to give you a ride home?", options: ["a-c-b", "c-b-a", "a-b-c", "b-a-c"], answer: 1, exp: "Lời đề nghị (c) → lời cảm ơn (b) → đáp lại (a): <b>c-b-a</b>." },
+      { exam: "de3", tag: "ĐỀ 3 • WRITING (Arrangement)", q: "Dear Jane,\na. I wanted to share some tips for healthy living that have worked for me.\nb. I hope you’re doing well!\nc. First, I try to eat more fruits and vegetables every day and drink plenty of water.\nd. Also, I make time to exercise regularly...\ne. Take care and stay healthy!\nBest wishes,", options: ["b-a-c-d-e", "c-b-e-d-a", "b-c-e-d-a", "d-b-c-a-e"], answer: 0, exp: "Chào hỏi (b) → nêu mục đích (a) → ý 1 (c) → ý 2 (d) → lời chúc kết (e): <b>b-a-c-d-e</b>." },
+      { exam: "de3", type: "write", tag: "ĐỀ 3 • WRITING (Rewrite)", q: "It’s good for us to maintain our traditional customs.\n→ We ________________________________________.", accepted: ["should maintain our traditional customs", "we should maintain our traditional customs"], model: "We should maintain our traditional customs.", exp: "Cấu trúc: <i>It’s good for sb to V</i> = <b>S + should + V</b>." },
+      { exam: "de3", type: "write", tag: "ĐỀ 3 • WRITING (Rewrite)", q: "Romantic films interest me more than war films.\n→ I find ________________________________________.", accepted: ["romantic films more interesting than war films", "i find romantic films more interesting than war films"], model: "I find romantic films more interesting than war films.", exp: "Cấu trúc: <b>find + sth + adj</b> (nhận thấy cái gì như thế nào)." },
+      { exam: "de3", type: "write", tag: "ĐỀ 3 • WRITING (Rewrite)", q: "If he doesn’t behave well, he won’t be allowed to go on a field trip.\n→ Unless ________________________________________.", accepted: ["he behaves well, he won't be allowed to go on a field trip", "unless he behaves well, he won't be allowed to go on a field trip", "he behaves well he won't be allowed to go on a field trip", "he behaves well, he won’t be allowed to go on a field trip"], model: "Unless he behaves well, he won’t be allowed to go on a field trip.", exp: "<b>Unless = If ... not</b>. Đổi <i>doesn’t behave</i> thành <i>behaves</i>." }
+    ];
+
+    let selectedExamKey = "all";
+    function selectExam(key) {
+      selectedExamKey = key;
+      ["all", "de1", "de2", "de3"].forEach(k => document.getElementById(`opt-${k}`).classList.toggle("active", k === key));
+    }
+
+    function shuffleArray(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function prepareQuestions(list) {
+      return list.map((item, idx) => {
+        if (item.type === "write") return { ...item, num: idx + 1 };
+        const correctText = item.options[item.answer];
+        const shuffledOptions = shuffleArray(item.options);
+        return {
+          ...item,
+          options: shuffledOptions,
+          answer: shuffledOptions.indexOf(correctText),
+          num: idx + 1
+        };
+      });
+    }
+
+    function sendScoreToSheet(payload) {
+      if (!SHEET_WEBHOOK_URL) return;
+      fetch(SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    let soundOn = true, audioCtx = null;
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = soundOn ? "🔊 SFX: BẬT" : "🔇 SFX: TẮT";
+    }
+    function playBeep(freq = 600, dur = 0.08, type = "triangle") {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    let QUESTIONS = [], currentIdx = 0, userAnswers = [], writeAnswers = {};
+    let correctCount = 0, sunPoints = 0, brains = 5, maxBrains = 5;
+    let totalSeconds = 45 * 60, remainingSeconds = totalSeconds, timerInterval = null;
+    let examActive = false, violationCount = 0, lastViolationTime = 0;
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToCurrentQuestion() {
+      const card = document.getElementById("questionCard");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function startExam() {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        document.getElementById("homeError").classList.add("show");
+        playBeep(240, 0.14, "sawtooth");
+        return;
+      }
+      document.getElementById("homeError").classList.remove("show");
+
+      const filtered = selectedExamKey === "all" ? BANK : BANK.filter(q => q.exam === selectedExamKey);
+      QUESTIONS = prepareQuestions(filtered);
+      currentIdx = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      writeAnswers = {};
+      correctCount = 0; sunPoints = 0; brains = maxBrains;
+      totalSeconds = selectedExamKey === "all" ? 60 * 60 : 45 * 60;
+      remainingSeconds = totalSeconds;
+      violationCount = 0;
+      examActive = true;
+      document.getElementById("totalQ").textContent = QUESTIONS.length;
+      document.getElementById("timerVal").textContent = formatMMSS(remainingSeconds);
+      buildNavGrid(); updateStats(); startTimer();
+      showScreen("gameScreen");
+      renderQuestion(false);
+    }
+
+    function restartExam() {
+      if (timerInterval) clearInterval(timerInterval);
+      examActive = false;
+      showScreen("homeScreen");
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          document.getElementById("timerVal").textContent = formatMMSS(remainingSeconds);
+          document.getElementById("timerPill").classList.toggle("danger", remainingSeconds <= 300);
+        } else { finalizeExam("timeout"); }
+      }, 1000);
+    }
+    function formatMMSS(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }
+
+    function registerViolation() {
+      if (!examActive) return;
+      const now = Date.now(); if (now - lastViolationTime < 1500) return; lastViolationTime = now;
+      violationCount++; updateStats(); playBeep(220, 0.2, "sawtooth");
+      if (violationCount >= 3) { finalizeExam("cheat"); }
+      else {
+        document.getElementById("cheatModalDesc").innerHTML =
+          `Bạn vừa rời màn hình làm bài (<strong>Lần ${violationCount}/3</strong>). Thoát thêm <strong>${3 - violationCount} lần</strong> nữa sẽ tự động thu bài!`;
+        document.getElementById("cheatModal").classList.add("show");
+      }
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden && examActive) registerViolation(); });
+    window.addEventListener("blur", () => { if (examActive) registerViolation(); });
+
+    function buildNavGrid() {
+      const grid = document.getElementById("navGrid"); grid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "nav-dot"; b.id = `nav-${idx}`; b.textContent = q.num;
+        b.onclick = () => { currentIdx = idx; renderQuestion(true); };
+        grid.appendChild(b);
+      });
+    }
+
+    function updateStats() {
+      const done = userAnswers.filter(a => a !== null).length;
+      document.getElementById("sunCount").textContent = sunPoints;
+      document.getElementById("brainCount").textContent = brains;
+      document.getElementById("doneCount").textContent = done;
+      document.getElementById("cheatCount").textContent = violationCount;
+      const cp = document.getElementById("cheatPill");
+      cp.className = "stat-pill stat-cheat" + (violationCount >= 3 ? " danger" : violationCount > 0 ? " warn" : "");
+
+      const lost = maxBrains - brains;
+      document.getElementById("lawnZombie").style.right = `${Math.min(72, 6 + lost * 14)}%`;
+
+      QUESTIONS.forEach((q, idx) => {
+        const el = document.getElementById(`nav-${idx}`);
+        if (!el) return;
+        el.className = "nav-dot";
+        if (userAnswers[idx] !== null) {
+          const isOk = q.type === "write" ? userAnswers[idx] === true : userAnswers[idx] === q.answer;
+          el.classList.add(isOk ? "ok" : "no");
+        }
+        if (idx === currentIdx) el.classList.add("current");
+      });
+    }
+
+    function animatePvZ(isOk) {
+      const plant = document.getElementById("lawnPlant");
+      const pea = document.getElementById("lawnPea");
+      const zombie = document.getElementById("lawnZombie");
+      const status = document.getElementById("lawnStatus");
+      if (isOk) {
+        plant.classList.add("shoot");
+        pea.classList.remove("fire"); void pea.offsetWidth; pea.classList.add("fire");
+        setTimeout(() => zombie.classList.add("hit"), 250);
+        setTimeout(() => { plant.classList.remove("shoot"); zombie.classList.remove("hit"); }, 520);
+        status.textContent = "💥 Píu! Trúng Zombie (+50 ☀️ Mặt Trời)";
+      } else {
+        status.textContent = "🧟 Zombie tiến gần hơn! Mất 1 🧠 Não";
+      }
+    }
+
+    function selectOption(choiceIdx) {
+      if (userAnswers[currentIdx] !== null) return;
+      const q = QUESTIONS[currentIdx];
+      userAnswers[currentIdx] = choiceIdx;
+      if (choiceIdx === q.answer) {
+        correctCount++; sunPoints += 50; playBeep(860, 0.12); animatePvZ(true);
+      } else {
+        brains = Math.max(0, brains - 1); playBeep(200, 0.22, "sawtooth"); animatePvZ(false);
+      }
+      renderQuestion(false);
+    }
+
+    function normalizeTxt(s) {
+      return s.toLowerCase().replace(/[’']/g, "'").replace(/[.!]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function submitWriting() {
+      if (userAnswers[currentIdx] !== null) return;
+      const q = QUESTIONS[currentIdx];
+      const raw = document.getElementById("writeInput").value.trim();
+      if (!raw) return;
+      writeAnswers[currentIdx] = raw;
+      const norm = normalizeTxt(raw);
+      const isOk = q.accepted.some(a => normalizeTxt(a) === norm);
+      userAnswers[currentIdx] = isOk;
+      if (isOk) {
+        correctCount++; sunPoints += 50; playBeep(860, 0.12); animatePvZ(true);
+      } else {
+        brains = Math.max(0, brains - 1); playBeep(200, 0.22, "sawtooth"); animatePvZ(false);
+      }
+      renderQuestion(false);
+    }
+
+    function renderQuestion(shouldScroll = false) {
+      const q = QUESTIONS[currentIdx];
+      const picked = userAnswers[currentIdx];
+      const answered = picked !== null;
+
+      document.getElementById("qTag").textContent = q.tag;
+      document.getElementById("qNumber").textContent = `Câu ${q.num} / ${QUESTIONS.length}`;
+
+      const pBox = document.getElementById("passageContainer");
+      if (q.passageKey && PASSAGES[q.passageKey]) {
+        pBox.style.display = "block";
+        document.getElementById("passageTitle").textContent = PASSAGES[q.passageKey].title;
+        document.getElementById("passageBody").innerHTML = PASSAGES[q.passageKey].body;
+      } else {
+        pBox.style.display = "none";
+      }
+
+      document.getElementById("qText").innerHTML = `${q.num}. ${q.q}`;
+      const grid = document.getElementById("optionsGrid");
+      const wBox = document.getElementById("writeBox");
+      const fb = document.getElementById("feedbackBanner");
+
+      if (q.type === "write") {
+        grid.style.display = "none";
+        wBox.style.display = "flex";
+        const inp = document.getElementById("writeInput");
+        inp.value = writeAnswers[currentIdx] || "";
+        inp.disabled = answered;
+        wBox.querySelector("button").disabled = answered;
+        if (answered) {
+          fb.className = "feedback-banner show " + (picked ? "ok" : "no");
+          fb.innerHTML = (picked ? "🌻 <strong>Chính xác!</strong>" : "🧟 <strong>Chưa khớp hoàn toàn!</strong> Đáp án gợi ý: <b>" + q.model + "</b>") + `<div class="exp-box">💡 ${q.exp}</div>`;
+        } else {
+          fb.className = "feedback-banner";
+        }
+      } else {
+        grid.style.display = "grid";
+        wBox.style.display = "none";
+        grid.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((opt, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "opt-btn";
+          b.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+          if (answered) {
+            b.disabled = true;
+            if (i === q.answer) b.classList.add("correct");
+            else if (i === picked && picked !== q.answer) b.classList.add("wrong");
+          } else {
+            b.onclick = () => selectOption(i);
+          }
+          grid.appendChild(b);
+        });
+        if (answered) {
+          if (picked === q.answer) {
+            fb.className = "feedback-banner show ok";
+            fb.innerHTML = `🌻 <strong>Chính xác!</strong> Cây bắn đậu hạ gục Zombie (+50 ☀️)<div class="exp-box">💡 ${q.exp}</div>`;
+          } else {
+            fb.className = "feedback-banner show no";
+            fb.innerHTML = `🧟 <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${letters[q.answer]}.</strong><div class="exp-box">💡 ${q.exp}</div>`;
+          }
+        } else {
+          fb.className = "feedback-banner";
+        }
+      }
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      document.getElementById("nextBtn").textContent = currentIdx === QUESTIONS.length - 1 ? "🏁 Nộp bài" : "Câu tiếp theo ➡️";
+      updateStats();
+      if (shouldScroll) scrollToCurrentQuestion();
+    }
+
+    function prevQuestion() { if (currentIdx > 0) { currentIdx--; renderQuestion(true); } }
+    function nextQuestion() { if (currentIdx < QUESTIONS.length - 1) { currentIdx++; renderQuestion(true); } else { openSubmitModal(); } }
+
+    function openSubmitModal() {
+      const un = userAnswers.filter(a => a === null).length;
+      document.getElementById("submitModalDesc").innerHTML = un > 0
+        ? `Bạn còn <strong>${un} câu chưa làm</strong>. Xác nhận nộp bài ngay?`
+        : `Bạn đã làm đủ <strong>${QUESTIONS.length}/${QUESTIONS.length} câu</strong>! Xác nhận nộp bài và gửi điểm cho cô?`;
+      document.getElementById("submitModal").classList.add("show");
+    }
+
+    function finalizeExam(reason) {
+      examActive = false;
+      if (timerInterval) clearInterval(timerInterval);
+      document.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("show"));
+
+      const score10 = ((correctCount / QUESTIONS.length) * 10).toFixed(1).replace(/\.0$/, "");
+      const usedSec = totalSeconds - remainingSeconds;
+      const name = document.getElementById("studentName").value.trim() || "Học sinh";
+      const cls = document.getElementById("studentClass").value.trim() || "--";
+
+      let title = "🌻 Bảo vệ thành công!";
+      if (reason === "timeout") title = "⏱️ Hết giờ – Tự động nộp bài";
+      if (reason === "cheat") title = "⚠️ Thoát màn hình (3/3) – Thu bài";
+
+      document.getElementById("resTitle").textContent = title;
+      document.getElementById("resTimestamp").textContent = `Nộp lúc: ${new Date().toLocaleString("vi-VN")}`;
+      document.getElementById("resScore10").textContent = score10;
+      document.getElementById("resName").textContent = name;
+      document.getElementById("resClass").textContent = cls;
+      document.getElementById("resCorrect").textContent = `${correctCount} / ${QUESTIONS.length}`;
+      document.getElementById("resSun").textContent = sunPoints;
+      document.getElementById("resDuration").textContent = formatMMSS(usedSec);
+      document.getElementById("resViolations").textContent = `${violationCount} / 3`;
+
+      sendScoreToSheet({
+        examName: `PvZ 3 Đề (${selectedExamKey.toUpperCase()})`,
+        name, studentClass: cls,
+        score: score10, correct: `${correctCount} / ${QUESTIONS.length}`,
+        duration: formatMMSS(usedSec), violations: `${violationCount} / 3`
+      });
+
+      filterReview("all");
+      showScreen("resultScreen");
+    }
+
+    function filterReview(mode) {
+      ["all", "wrong", "correct"].forEach(m => document.getElementById(`flt-${m}`).classList.toggle("active", m === mode));
+      const box = document.getElementById("reviewContainer"); box.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      QUESTIONS.forEach((q, idx) => {
+        const picked = userAnswers[idx];
+        const isOk = q.type === "write" ? picked === true : picked === q.answer;
+        if (mode === "wrong" && isOk) return;
+        if (mode === "correct" && !isOk) return;
+        const d = document.createElement("div");
+        d.className = "review-item" + (isOk ? "" : " wrong");
+        const detail = q.type === "write"
+          ? `Bạn viết: <span style="color:${isOk?'#15803d':'#dc2626'}">${writeAnswers[idx] || 'Chưa làm'}</span> | Gợi ý: <span style="color:#15803d">${q.model}</span>`
+          : `Bạn chọn: <span style="color:${isOk?'#15803d':'#dc2626'}">${picked===null?'Chưa chọn':letters[picked]+'. '+q.options[picked]}</span> | Đúng: <span style="color:#15803d">${letters[q.answer]}. ${q.options[q.answer]}</span>`;
+        d.innerHTML = `<div class="review-q">${q.num}. [${q.tag}] ${q.q}</div><div style="font-size:0.86rem; font-weight:700;">${detail}</div><div class="review-exp">💡 ${q.exp}</div>`;
+        box.appendChild(d);
+      });
+    }
+  </script>
+</body>
+</html>
